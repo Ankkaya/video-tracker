@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
+import { formatDate } from '../../options/utils/format';
 import { computed } from 'vue';
 import type { WatchRecord } from '../../shared/types';
 import SiteIcon from '../../shared/components/SiteIcon.vue';
@@ -23,21 +24,6 @@ function formatTime(seconds: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-function formatDate(timestamp: number): string {
-  const now = Date.now();
-  const diff = now - timestamp;
-  const minutes = Math.floor(diff / 60000);
-  const hours = Math.floor(diff / 3600000);
-  const days = Math.floor(diff / 86400000);
-
-  if (minutes < 1) return t('popup.timeAgo.justNow');
-  if (minutes < 60) return `${minutes} ${t('popup.timeAgo.minutes')}`;
-  if (hours < 24) return `${hours} ${t('popup.timeAgo.hours')}`;
-  if (days < 7) return `${days} ${t('popup.timeAgo.days')}`;
-
-  return new Date(timestamp).toLocaleDateString(locale.value === 'zh-CN' ? 'zh-CN' : 'en-US');
-}
-
 const progressPercent = computed(() => (props.record.progress * 100).toFixed(1));
 </script>
 
@@ -46,7 +32,7 @@ const progressPercent = computed(() => (props.record.progress * 100).toFixed(1))
     <div class="record-header">
       <SiteIcon class="platform-icon" :url="record.url" :platform="record.platform" />
       <span class="platform-name">{{ record.platformName }}</span>
-      <span class="time">{{ formatDate(record.lastWatchedAt) }}</span>
+      <span class="time">{{ formatDate(record.lastWatchedAt, locale) }}</span>
       <button class="delete-btn" @click.stop="emit('delete')" :title="t('popup.deleteTooltip')">✕</button>
     </div>
 

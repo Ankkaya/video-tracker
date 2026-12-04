@@ -13,9 +13,13 @@ import {
   enUS,
   dateZhCN,
   dateEnUS,
+  zhTW, esAR, deDE, frFR,
+  dateZhTW, dateEsAR, dateDeDE, dateFrFR,
 } from 'naive-ui';
 import type { GlobalThemeOverrides } from 'naive-ui';
 import RecordsTab from './components/RecordsTab.vue';
+import SeriesTab from './components/SeriesTab.vue';
+import { useSeriesText } from './composables/useSeriesText';
 import SettingsTab from './components/SettingsTab.vue';
 import SitesTab from './components/SitesTab.vue';
 import FeedbackTab from './components/FeedbackTab.vue';
@@ -31,11 +35,15 @@ import BrandIcon from '../shared/components/BrandIcon.vue';
 import FeatureTour from './components/FeatureTour.vue';
 import { useFeatureTour } from './composables/useFeatureTour';
 
-type TabId = 'records' | 'settings' | 'sites' | 'feedback';
+type TabId = 'series' | 'records' | 'settings' | 'sites' | 'feedback';
 
 const { t, locale } = useI18n();
-const naiveLocale = computed(() => locale.value === 'zh-CN' ? zhCN : enUS);
-const naiveDateLocale = computed(() => locale.value === 'zh-CN' ? dateZhCN : dateEnUS);
+const { st } = useSeriesText();
+// Naive UI ships its Spanish translation under esAR.
+const uiLocales = { 'zh-CN': zhCN, 'zh-TW': zhTW, 'en-US': enUS, es: esAR, de: deDE, fr: frFR };
+const dateLocales = { 'zh-CN': dateZhCN, 'zh-TW': dateZhTW, 'en-US': dateEnUS, es: dateEsAR, de: dateDeDE, fr: dateFrFR };
+const naiveLocale = computed(() => uiLocales[locale.value as Language] ?? enUS);
+const naiveDateLocale = computed(() => dateLocales[locale.value as Language] ?? dateEnUS);
 const { isLoggedIn, user, loadAuthMeta, checkSession, consumePendingAuth, handleAuthCallback, signOut } = useAuth();
 const { theme, toggleTheme, naiveTheme } = useTheme();
 const {
@@ -51,18 +59,19 @@ const showLoginView = ref(false);
 const languageOptions = computed(() =>
   Object.entries(SUPPORTED_LANGUAGES).map(([value, label]) => ({ key: value, label }))
 );
-const currentLanguage = ref<Language>(locale.value as Language);
+const currentLanguage = computed(() => locale.value as Language);
 
 function onLanguageChange(lang: Language) {
-  currentLanguage.value = lang;
-  locale.value = lang;
   setLanguage(lang);
 }
 
-const navigation = computed(() => (['records', 'sites', 'settings', 'feedback'] as TabId[]).map(id => ({
-  id, label: t(`options.tabs.${id}`).replace(/^[^A-Za-z\u4e00-\u9fff]+/u, ''),
+const navigation = computed(() => (['records', 'series', 'sites', 'settings', 'feedback'] as TabId[]).map(id => ({
+  id, label: (id === 'series' ? st('title') : t(`options.tabs.${id}`)).replace(/^[^A-Za-z\u4e00-\u9fff]+/u, ''),
 })));
 const pageTitle = computed(() => showLoginView.value ? t('options.settings.login') : navigation.value.find(item => item.id === activeTab.value)?.label);
+watch(pageTitle, title => {
+  document.title = `${title ?? t('common.settings')} · VideoTracker`;
+}, { immediate: true });
 function selectPage(tab: TabId) {
   showLoginView.value = false;
   activeTab.value = tab;
@@ -109,7 +118,7 @@ async function runInitialSync() {
 // Check URL parameter for login mode
 const urlParams = new URLSearchParams(window.location.search);
 const requestedTab = urlParams.get('tab') as TabId | null;
-if (requestedTab && ['records', 'settings', 'sites', 'feedback'].includes(requestedTab)) activeTab.value = requestedTab;
+if (requestedTab && ['records', 'series', 'settings', 'sites', 'feedback'].includes(requestedTab)) activeTab.value = requestedTab;
 if (urlParams.get('login') === 'true') {
   showLoginView.value = true;
 }
@@ -220,12 +229,12 @@ function getThemeIcon() {
       <NDialogProvider>
         <NLayout class="options-layout">
           <aside class="options-sidebar">
-            <div class="sidebar-brand"><BrandIcon /><div><strong>VideoTracker</strong><NText depth="3">{{ t('options.layout.brandSubtitle') }}</NText></div></div>
+            <div class="sidebar-brand"><BrandIcon /><div><strong>VideoTracker</strong></div></div>
             <nav class="sidebar-nav" :aria-label="t('options.layout.navigation')">
               <button v-for="item in navigation" :key="item.id" type="button" class="nav-item" :class="{ active: activeTab === item.id && !showLoginView }" :aria-current="activeTab === item.id && !showLoginView ? 'page' : undefined" @click="selectPage(item.id)">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                   <path v-if="item.id === 'records'" d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Zm0 0v6h6M8 13h8M8 17h6" />
-                  <template v-else-if="item.id === 'settings'"><path d="m9 3-1 3-3 1-2 3 2 2-1 3 3 2 3-1 2 3 3-1 1-3 3-1 2-3-2-2 1-3-3-2-3 1-2-3Z" /><circle cx="12" cy="11" r="3" /></template>
+                  <path v-else-if="item.id === 'series'" d="M4 4h12v16H4zM8 4v16M20 6v14" /><template v-else-if="item.id === 'settings'"><path d="m9 3-1 3-3 1-2 3 2 2-1 3 3 2 3-1 2 3 3-1 1-3 3-1 2-3-2-2 1-3-3-2-3 1-2-3Z" /><circle cx="12" cy="11" r="3" /></template>
                   <path v-else-if="item.id === 'feedback'" d="M21 14a2 2 0 0 1-2 2H8l-5 5V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />
                   <template v-else><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></template>
                 </svg>
@@ -237,10 +246,11 @@ function getThemeIcon() {
             </div>
           </aside>
           <main class="options-main">
-            <header class="page-header"><div><h1>{{ pageTitle }}</h1><NText depth="3">{{ t(`options.layout.${showLoginView ? 'login' : activeTab}Subtitle`) }}</NText></div><div class="header-right"><NButton :disabled="!tourReady || tourBusy" @click="startTour">{{ t('featureTour.replay') }}</NButton><NButton @click="toggleTheme" :title="t('common.theme')" :aria-label="t('common.theme')">{{ getThemeIcon() }}</NButton><NDropdown trigger="click" :options="languageOptions" @select="handleSelectLanguage"><NButton :title="t('language.title')">{{ SUPPORTED_LANGUAGES[currentLanguage] }} <svg class="language-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round" /></svg></NButton></NDropdown></div></header>
+            <header class="page-header"><div><h1>{{ pageTitle }}</h1><NText depth="3">{{ activeTab === 'series' && !showLoginView ? st('subtitle') : t(`options.layout.${showLoginView ? 'login' : activeTab}Subtitle`) }}</NText></div><div class="header-right"><NButton :disabled="!tourReady || tourBusy" @click="startTour">{{ t('featureTour.replay') }}</NButton><NButton @click="toggleTheme" :title="t('common.theme')" :aria-label="t('common.theme')">{{ getThemeIcon() }}</NButton><NDropdown trigger="click" :options="languageOptions" @select="handleSelectLanguage"><NButton :title="t('language.title')">{{ SUPPORTED_LANGUAGES[currentLanguage] }} <svg class="language-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke-linecap="round" stroke-linejoin="round" /></svg></NButton></NDropdown></div></header>
             <div class="page-content">
               <LoginView v-if="showLoginView" @success="handleLoginSuccess" @back="handleBackToSettings" />
               <RecordsTab v-else-if="activeTab === 'records'" ref="recordsRef" />
+              <SeriesTab v-else-if="activeTab === 'series'" />
               <SettingsTab v-else-if="activeTab === 'settings'" @login-required="handleLoginRequired" />
               <SitesTab v-else-if="activeTab === 'sites'" />
               <FeedbackTab v-else />
@@ -261,11 +271,10 @@ body { margin: 0; }
 .sidebar-brand { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
 .sidebar-brand > .brand-icon { width: 32px; height: 32px; flex-shrink: 0; }
 .sidebar-brand strong { display: block; font-size: 18px; letter-spacing: -.6px; }
-.sidebar-brand .n-text { display: block; font-size: 12px; margin-top: 3px; }
 .sidebar-nav { display: grid; gap: 10px; margin-top: 48px; }
 .nav-item { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; font-size: 16px; cursor: pointer; text-align: left; }
 .nav-item svg { width: 24px; height: 24px; flex-shrink: 0; }
-@media (min-width: 601px) { .nav-item { gap: 12px; padding-inline: 12px; white-space: nowrap; } }
+@media (min-width: 601px) { .nav-item { gap: 12px; padding-inline: 12px; white-space: normal; overflow-wrap: anywhere; } }
 .nav-item:hover { background: var(--muted-panel); }
 .nav-item.active { background: rgba(67,97,238,.09); color: #4361ee; font-weight: 600; }
 .nav-item:focus-visible { outline: 2px solid #4361ee; outline-offset: 2px; }
@@ -278,12 +287,13 @@ body { margin: 0; }
 .language-chevron { width: 16px; height: 16px; margin-left: 8px; flex-shrink: 0; }
 .options-main { margin-left: 200px; min-height: 100vh; box-sizing: border-box; padding: 24px 24px 48px; background: var(--page-bg); }
 .page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 24px; }
+.page-header > div:first-child { min-width: 0; }
 .page-header > div:first-child > .n-text { display: block; line-height: 22px; }
 .page-header h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.3; font-weight: 700; }
-.header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; max-width: 100%; }
 .header-right .n-button { height: 38px; }
 .page-content { max-width: none; margin: 0; }
-@media (max-width: 600px) { .options-sidebar .sidebar-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } .options-sidebar .nav-item { flex-direction: column; text-align: center; } }
+@media (max-width: 600px) { .options-sidebar .sidebar-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); } .options-sidebar .nav-item { flex-direction: column; text-align: center; } }
 html.dark .options-layout { --page-bg: #181824; --sidebar-bg: #202030; --layout-border: #343448; --muted-panel: #28283c; }
 html.dark .nav-item.active { color: #a6b4ff; background: rgba(67,97,238,.18); }
 @media (max-width: 900px) { .options-sidebar { width: 200px; padding-inline: 12px; } .sidebar-brand strong { font-size: 18px; } .options-main { margin-left: 200px; padding: 24px; } .page-header { flex-wrap: wrap; gap: 16px; } }

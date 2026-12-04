@@ -14,7 +14,7 @@ import ShortcutStatus from '../../shared/components/ShortcutStatus.vue';
 import { storeReviewUrl } from '../../shared/storeReview';
 
 const reviewUrl = storeReviewUrl();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const message = useMessage();
 const dialog = useDialog();
 const settings = ref<Settings>({ ...DEFAULT_SETTINGS });
@@ -408,7 +408,7 @@ const syncStatus = computed(() => {
 });
 
 const lastSyncTime = computed(() => (
-  syncMeta.value.lastSyncAt ? new Date(syncMeta.value.lastSyncAt).toLocaleString() : ''
+  syncMeta.value.lastSyncAt ? new Date(syncMeta.value.lastSyncAt).toLocaleString(locale.value) : ''
 ));
 
 function getSyncStatusIcon() {
@@ -633,7 +633,7 @@ function getSyncStatusActionText() {
   align-items: center;
   gap: 6px;
   min-height: 30px;
-  max-width: 180px;
+  max-width: 100%;
   padding: 5px 10px;
   border: 1px solid #e3e6ef;
   border-radius: 6px;
@@ -666,9 +666,8 @@ function getSyncStatusActionText() {
 }
 
 .sync-status-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .sync-status-synced {

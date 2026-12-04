@@ -1,5 +1,6 @@
 import type { VideoInfo, WatchRecord, Settings } from './types';
 import { MSG } from './constants';
+import type { SeriesCommand } from './seriesLibrary';
 
 /** 消息基础结构 */
 interface BaseMessage<T extends string, D = void> {
@@ -50,6 +51,7 @@ export type DeleteRecordsMessage = BaseMessage<typeof MSG.DELETE_RECORDS, { ids:
 
 /** 所有消息联合类型 */
 export type Message =
+  | BaseMessage<typeof MSG.UPDATE_SERIES_LIBRARY, SeriesCommand>
   | MatchVideoMessage
   | SetRecordCompletedMessage
   | HeartbeatMessage

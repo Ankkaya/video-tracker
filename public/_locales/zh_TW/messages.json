@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "VideoTracker"
+  },
+  "extensionDescription": {
+    "message": "儲存各網站的影片進度，下次接著看。本機儲存，無需帳號；可選用端對端加密雲端同步。"
+  },
+  "manualSaveDescription": {
+    "message": "手動儲存目前影片的觀看紀錄"
+  }
+}

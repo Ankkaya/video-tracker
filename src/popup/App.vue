@@ -16,7 +16,7 @@ import BrandIcon from '../shared/components/BrandIcon.vue';
 import { isRecordCompleted } from '../shared/watchStatus';
 import { storeReviewUrl } from '../shared/storeReview';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const { isLoggedIn, loadAuthMeta, checkSession } = useAuth();
 const { theme, toggleTheme } = useTheme();
 const { isSyncing, syncMeta, loadSyncMeta } = useSync();
@@ -233,7 +233,7 @@ function getSyncButtonTitle() {
   }
 
   if (syncMeta.value.lastSyncAt) {
-    return `${t('popup.sync.lastSync')}: ${new Date(syncMeta.value.lastSyncAt).toLocaleString()}`;
+    return `${t('popup.sync.lastSync')}: ${new Date(syncMeta.value.lastSyncAt).toLocaleString(locale.value)}`;
   }
 
   return getSyncStatusText();
@@ -429,6 +429,7 @@ function handleSyncClick() {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 12px;
 }
 
@@ -436,6 +437,13 @@ function handleSyncClick() {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
+}
+
+.header-actions > :not(.sync-btn),
+.cloud-icon,
+.title > :first-child {
+  flex-shrink: 0;
 }
 
 .sync-btn {
@@ -451,6 +459,7 @@ function handleSyncClick() {
   align-items: center;
   gap: 4px;
   max-width: 132px;
+  min-width: 0;
   min-height: 28px;
 }
 
@@ -503,6 +512,11 @@ function handleSyncClick() {
 }
 
 .title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 16px;
   font-weight: 700;
   color: #1a1a2e;
@@ -562,6 +576,8 @@ function handleSyncClick() {
 .fallback-actions {
   flex-shrink: 0;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 6px;
   margin-top: 10px;
@@ -570,7 +586,8 @@ function handleSyncClick() {
 }
 
 .fallback-label {
-  flex: 1;
+  flex: 0 0 100%;
+  text-align: right;
   font-size: 12px;
   color: #888;
 }

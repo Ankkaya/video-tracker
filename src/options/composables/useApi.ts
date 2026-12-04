@@ -1,10 +1,16 @@
 import type { WatchRecord, Settings, SiteRule } from '../../shared/types';
 import { MSG } from '../../shared/constants';
+import type { SeriesCommand, SeriesLibrary } from '../../shared/seriesLibrary';
 
 export class BackgroundUnavailableError extends Error {}
 
 /** 与 background 通信的轻量封装 */
 export const api = {
+  async updateSeries(command: SeriesCommand): Promise<SeriesLibrary> {
+    const res = await chrome.runtime.sendMessage({ type: MSG.UPDATE_SERIES_LIBRARY, data: command });
+    if (!res?.success) throw new Error(res?.error || 'Unable to save series');
+    return res.library;
+  },
   async setCompleted(id: string, completed: boolean): Promise<WatchRecord | undefined> {
     try {
       const res = await chrome.runtime.sendMessage({ type: MSG.SET_RECORD_COMPLETED, data: { id, completed } });

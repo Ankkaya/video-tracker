@@ -3,6 +3,8 @@ import type { VideoAdapter } from './types';
 import { findVideoElements, pickBestVideo } from '../videoProbe';
 import { isPlaybackPage } from '../../shared/playbackPage';
 
+import { extractEpisodeMetadata } from './episodeMetadata';
+
 type Metadata = Omit<VideoInfo, 'currentTime' | 'duration' | 'platform' | 'platformName'> & { platformName?: string };
 interface AdapterRules {
   platform: string;
@@ -44,6 +46,12 @@ export function createVideoAdapter(rules: AdapterRules): VideoAdapter {
       const metadata = rules.metadata(video);
       if (!metadata) return null;
       if (!isPlaybackPage(metadata.url)) return null;
+      if (rules.platform !== 'generic') {
+        try {
+          const episode = extractEpisodeMetadata(rules.platform, metadata.url, metadata.title, metadata.episode);
+          if (episode) metadata.episodeMetadata = episode;
+        } catch { /* An incompatible page payload must not interrupt progress tracking. */ }
+      }
       return {
         ...metadata,
         platform: rules.platform,

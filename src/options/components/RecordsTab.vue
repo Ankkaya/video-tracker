@@ -2,7 +2,7 @@
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import {
-  NInput, NDatePicker, NButton, NCheckbox, NAlert,
+  NSpin, NInput, NDatePicker, NButton, NCheckbox, NAlert,
   NPagination, NSpace, NEmpty, NTag, NProgress, NTooltip,
   NCard, NPopconfirm, useMessage, useDialog, NText, NRadioGroup, NRadioButton,
 } from 'naive-ui';
@@ -10,12 +10,22 @@ import type { WatchRecord } from '../../shared/types';
 import { api, BackgroundUnavailableError } from '../composables/useApi';
 import { formatTime, formatDate } from '../utils/format';
 import SiteIcon from '../../shared/components/SiteIcon.vue';
+import SeriesAssignModal from './SeriesAssignModal.vue';
+import { useSeriesText } from '../composables/useSeriesText';
+import { useDebouncedQuery } from '../composables/useDebouncedQuery';
+import { getSeriesLibrary, seriesRecordKey, SERIES_STORAGE_KEY } from '../../shared/seriesLibrary';
 import { STORAGE_KEYS } from '../../shared/constants';
 import { buildRecordResumeUrl } from '../../shared/resume';
 import { isRecordCompleted } from '../../shared/watchStatus';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const message = useMessage();
+const { st } = useSeriesText();
+const assignedNames = ref(new Map<string, string[]>());
+function assignedName(record: WatchRecord) { return assignedNames.value.get(seriesRecordKey(record))?.join(' · '); }
+const showAssign = ref(false);
+const assignmentRecords = ref<WatchRecord[]>([]);
+function assignRecords(list: WatchRecord[]) { assignmentRecords.value = list; showAssign.value = true; }
 const dialog = useDialog();
 
 const records = ref<WatchRecord[]>([]);
@@ -28,27 +38,28 @@ const statusFilter = ref<'watching' | 'completed'>('watching');
 /** [startMs, endMs] 或 null */
 const dateRange = ref<[number, number] | null>(null);
 const currentPage = ref(1);
-const PAGE_SIZE = 20;
+const pageSize = ref(20);
 const selected = ref<Set<string>>(new Set());
 
+const { applied, querying, refresh } = useDebouncedQuery(() => ({ query: searchQuery.value, range: dateRange.value, status: statusFilter.value }));
 const filteredRecords = computed(() =>
   records.value.filter((r) => {
-    if (isRecordCompleted(r) !== (statusFilter.value === 'completed')) return false;
-    const q = searchQuery.value.toLowerCase();
+    if (isRecordCompleted(r) !== (applied.value.status === 'completed')) return false;
+    const q = applied.value.query.toLowerCase();
     const matchSearch =
       !q || r.title.toLowerCase().includes(q) || r.episode.toLowerCase().includes(q);
-    if (dateRange.value) {
-      const [start, end] = dateRange.value;
+    if (applied.value.range) {
+      const [start, end] = applied.value.range;
       if (r.lastWatchedAt < start || r.lastWatchedAt > end) return false;
     }
     return matchSearch;
   })
 );
 
-const totalPages = computed(() => Math.max(1, Math.ceil(filteredRecords.value.length / PAGE_SIZE)));
+const totalPages = computed(() => Math.max(1, Math.ceil(filteredRecords.value.length / pageSize.value)));
 const pagedRecords = computed(() => {
-  const start = (currentPage.value - 1) * PAGE_SIZE;
-  return filteredRecords.value.slice(start, start + PAGE_SIZE);
+  const start = (currentPage.value - 1) * pageSize.value;
+  return filteredRecords.value.slice(start, start + pageSize.value);
 });
 
 const selectedCount = computed(() => selected.value.size);
@@ -56,14 +67,24 @@ const allCurrentSelected = computed(
   () => pagedRecords.value.length > 0 && pagedRecords.value.every((r) => selected.value.has(r.id))
 );
 
+let loadVersion = 0;
 async function loadRecords() {
+  const version = ++loadVersion;
   recordsError.value = false;
   try {
-    const list = await api.getRecords();
+    const [list, library] = await Promise.all([api.getRecords(), getSeriesLibrary()]);
+    if (version !== loadVersion) return;
+    const names = new Map(library.series.map(series => [series.id, series.name]));
+    const memberships = new Map<string, string[]>();
+    for (const link of library.links) {
+      const name = names.get(link.seriesId);
+      if (name) memberships.set(link.key, [...(memberships.get(link.key) ?? []), name]);
+    }
+    assignedNames.value = memberships;
     records.value = list.sort((a, b) => b.lastWatchedAt - a.lastWatchedAt);
     recordsLoaded.value = true;
   } catch {
-    recordsError.value = true;
+    if (version === loadVersion) recordsError.value = true;
   }
 }
 
@@ -72,7 +93,7 @@ function onVisibilityChange() {
 }
 
 function onStorageChanged(changes: Record<string, chrome.storage.StorageChange>, areaName: string) {
-  if (areaName === 'local' && changes[STORAGE_KEYS.RECORDS]) {
+  if (areaName === 'local' && (changes[STORAGE_KEYS.RECORDS] || changes[SERIES_STORAGE_KEY])) {
     void loadRecords();
   }
 }
@@ -87,7 +108,7 @@ onUnmounted(() => {
   chrome.storage.onChanged.removeListener(onStorageChanged);
 });
 
-watch([searchQuery, dateRange, statusFilter], () => {
+watch([searchQuery, dateRange, statusFilter, pageSize], () => {
   currentPage.value = 1;
   selected.value.clear();
 });
@@ -97,6 +118,7 @@ function resetFilters() {
   searchQuery.value = '';
   dateRange.value = null;
   currentPage.value = 1;
+  refresh();
 }
 
 function toggleSelectAll(val: boolean) {
@@ -181,26 +203,28 @@ defineExpose({ reload: loadRecords });
         <NButton size="small" @click="reloadExtension">{{ t('options.records.reloadExtension') }}</NButton>
       </div>
     </NAlert>
-    <NRadioGroup v-model:value="statusFilter" name="watch-status" :aria-label="t('options.records.watchStatus')" style="margin-bottom: 16px">
-      <NRadioButton value="watching">{{ t('options.records.watching') }}</NRadioButton>
-      <NRadioButton value="completed">{{ t('options.records.completed') }}</NRadioButton>
-    </NRadioGroup>
     <NSpace v-if="recordsError" align="center" style="margin-bottom: 16px" role="alert">
       <NText type="error">{{ t('options.records.loadFailed') }}</NText>
       <NButton size="small" @click="loadRecords">{{ t('common.retry') }}</NButton>
     </NSpace>
-    <NSpace align="center" wrap style="margin-bottom: 16px">
+    <div class="records-filters">
+    <NRadioGroup v-model:value="statusFilter" name="watch-status" :aria-label="t('options.records.watchStatus')">
+      <NRadioButton value="watching">{{ t('options.records.watching') }}</NRadioButton>
+      <NRadioButton value="completed">{{ t('options.records.completed') }}</NRadioButton>
+    </NRadioGroup>
+
       <NInput
         v-model:value="searchQuery"
         :placeholder="t('options.records.searchPlaceholder')"
         clearable
-        style="width: 240px"
+        class="records-search"
       >
         <template #prefix>🔍</template>
       </NInput>
       <NDatePicker
         v-model:value="dateRange"
         type="daterange"
+        class="records-date"
         clearable
         placement="bottom-start"
         :shortcuts="{
@@ -211,14 +235,14 @@ defineExpose({ reload: loadRecords });
         }"
       />
       <NButton @click="resetFilters">{{ t('options.records.reset') }}</NButton>
-    </NSpace>
+    </div>
 
-    <NSpace align="center" justify="space-between" style="margin-bottom: 12px">
-      <NText depth="3" style="font-size: 12px">
-        {{ t('options.records.totalCount', { count: filteredRecords.length, current: currentPage, total: totalPages }) }}
-      </NText>
+    <NSpin :show="querying" :description="st('querying')">
+    <NSpace v-if="selectedCount > 0" align="center" justify="end" style="margin-bottom: 12px">
+
       <NSpace v-if="selectedCount > 0" align="center">
         <NTag type="info">{{ t('options.records.selectedCount', { count: selectedCount }) }}</NTag>
+        <NButton size="small" @click="assignRecords(records.filter(r => selected.has(r.id)))">{{ st('assign') }}</NButton>
         <NButton type="error" size="small" @click="confirmBatchDelete">{{ t('options.records.deleteSelected') }}</NButton>
         <NButton size="small" @click="clearSelection">{{ t('options.records.clearSelection') }}</NButton>
       </NSpace>
@@ -251,7 +275,7 @@ defineExpose({ reload: loadRecords });
                 <NText class="platform-name" depth="3">{{ record.platformName }}</NText>
                 <NTag v-if="isRecordCompleted(record)" size="small" type="success">{{ t('options.records.completed') }}</NTag>
                 <NText class="record-time" depth="3">
-                  {{ formatDate(record.lastWatchedAt) }}
+                  {{ formatDate(record.lastWatchedAt, locale) }}
                 </NText>
               </div>
               <div class="record-title">{{ record.title }}</div>
@@ -272,6 +296,7 @@ defineExpose({ reload: loadRecords });
               </NText>
             </div>
             <div class="record-actions">
+              <NTooltip :delay="200"><template #trigger><NButton class="record-action-btn" :type="assignedName(record) ? 'primary' : 'default'" :secondary="!!assignedName(record)" :aria-pressed="!!assignedName(record)" :aria-label="assignedName(record) || st('assign')" @click="assignRecords([record])"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h7l2-3h8v16H3ZM12 10v7M8.5 13.5h7" /></svg></NButton></template>{{ assignedName(record) ? st('assignedTo') + ' · ' + assignedName(record) : st('assign') }}</NTooltip>
               <NTooltip :delay="200" trigger="hover">
                 <template #trigger>
                   <NButton type="primary" class="record-action-btn resume-action" :aria-label="t(isRecordCompleted(record) ? 'options.records.replay' : 'common.continueWatching')" @click="openRecord(record)">
@@ -306,12 +331,11 @@ defineExpose({ reload: loadRecords });
         </NCard>
       </NSpace>
 
-      <NPagination
-        v-if="filteredRecords.length > PAGE_SIZE"
-        v-model:page="currentPage"
-        :page-count="totalPages"
-        style="margin-top: 20px; justify-content: center"
-      />
+      <div class="records-pagination">
+        <NPagination v-model:page="currentPage" v-model:page-size="pageSize" :item-count="filteredRecords.length" :page-sizes="[10, 12, 20, 50]" :page-slot="7" show-size-picker>
+          <template #prefix>{{ st('total') }} {{ filteredRecords.length }} {{ st('recordUnits') }}</template>
+        </NPagination>
+      </div>
     </template>
 
     <NEmpty
@@ -328,7 +352,9 @@ defineExpose({ reload: loadRecords });
         </svg>
       </template>
     </NEmpty>
+    </NSpin>
   </NCard>
+  <SeriesAssignModal v-model:show="showAssign" :records="assignmentRecords" @saved="clearSelection();loadRecords()" />
 </template>
 
 <style scoped>
@@ -338,6 +364,12 @@ defineExpose({ reload: loadRecords });
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 .records-panel :deep(> .n-card__content) { padding: 24px; }
+.records-filters { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+.records-filters > .n-radio-group { flex-shrink:0; }
+.records-search { width:180px; min-width:140px; flex:1; max-width:240px; }
+.records-date { width:260px; min-width:230px; flex:1; max-width:300px; }
+.records-pagination { display:flex; justify-content:flex-end; margin-top:20px; font-size:14px; }
+.records-pagination :deep(.n-pagination) { flex-wrap:wrap; justify-content:flex-end; gap:8px; }
 .records-empty-icon {
   display: flex;
   align-items: center;
@@ -404,6 +436,11 @@ defineExpose({ reload: loadRecords });
 .delete-action { color: var(--n-text-color); }
 .delete-action:hover, .delete-action:focus-visible { color: #e5484d; background: rgba(229, 72, 77, 0.08); --n-border-hover: 1px solid #e5484d; --n-border-focus: 1px solid #e5484d; }
 .record-action-btn:focus-visible { outline: 2px solid #4361ee; outline-offset: 3px; }
+.record-action-btn:focus:not(:focus-visible):not(:hover) {
+  --n-border-focus: var(--n-border) !important;
+  --n-text-color-focus: var(--n-text-color) !important;
+  --n-color-focus: var(--n-color) !important;
+}
 @media (max-width: 1000px) {
   .record-row { gap: 12px; }
   .record-actions { grid-column: 3 / -1; justify-content: flex-end; margin-left: 0; }

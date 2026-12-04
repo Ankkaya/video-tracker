@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "VideoTracker"
+  },
+  "extensionDescription": {
+    "message": "Guarda y retoma vídeos entre sitios. Almacenamiento local sin cuenta. Sincronización cifrada de extremo a extremo opcional."
+  },
+  "manualSaveDescription": {
+    "message": "Guardar manualmente el vídeo actual"
+  }
+}

@@ -1,4 +1,5 @@
 import { StorageManager } from '../src/shared/storage';
+import { applySeriesCommand, getSeriesLibrary, SERIES_STORAGE_KEY, type SeriesCommand } from '../src/shared/seriesLibrary';
 import { ProgressTracker } from '../src/shared/progressTracker';
 import { videoIdentity } from '../src/shared/videoIdentity';
 import type { VideoInfo } from '../src/shared/types';
@@ -224,6 +225,17 @@ export default defineBackground(() => {
     const { type, data } = message;
 
     switch (type) {
+      case MSG.UPDATE_SERIES_LIBRARY:
+        if (!sender.url?.startsWith(chrome.runtime.getURL('/'))) {
+          sendResponse({ error: 'Extension pages only' });
+          return false;
+        }
+        enqueue(async () => {
+          const library = applySeriesCommand(await getSeriesLibrary(), await StorageManager.getRecords(), data as SeriesCommand);
+          await chrome.storage.local.set({ [SERIES_STORAGE_KEY]: library });
+          return library;
+        }).then(library => sendResponse({ success: true, library })).catch(err => sendResponse({ error: String(err) }));
+        return true;
       case MSG.CLAIM_STORE_REVIEW:
         enqueue(async () => storeReviewUrl() ? claimStoreReview() : undefined)
           .then(stage => sendResponse({ stage }))

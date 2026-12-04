@@ -1,3 +1,5 @@
+import type { EpisodeMetadata } from './episodeMetadata';
+
 /** 观看记录 */
 export interface WatchRecord {
   videoKey?: string;
@@ -9,6 +11,7 @@ export interface WatchRecord {
   title: string;
   episode: string;
   seriesName?: string;
+  episodeMetadata?: EpisodeMetadata;
   platform: string;
   platformName: string;
   currentTime: number;
@@ -52,6 +55,7 @@ export interface VideoInfo {
   title: string;
   episode: string;
   seriesName?: string;
+  episodeMetadata?: EpisodeMetadata;
   platform: string;
   platformName: string;
   currentTime: number;

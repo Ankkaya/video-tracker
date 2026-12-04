@@ -6,6 +6,7 @@ import { isRecordCompleted, nearVideoEnd } from './watchStatus';
 import { isPlaybackPage } from './playbackPage';
 import type { Settings, VideoInfo, WatchRecord } from './types';
 
+
 interface Session {
   info: VideoInfo;
   key: string;
@@ -160,7 +161,7 @@ export class ProgressTracker {
     delete (record as Partial<VideoInfo>).isPlaying;
     const changed = !existing || ['url', 'videoKey', 'mediaId', 'title', 'episode', 'duration', 'currentTime', 'completed', 'completionSource']
       .some(key => (record as any)[key] !== (existing as any)[key]);
-    if (changed) {
+    if (changed || JSON.stringify(record.episodeMetadata) !== JSON.stringify(existing?.episodeMetadata)) {
       await StorageManager.saveRecord(record);
       this.onSaved();
       if (record.duration > 0) await this.onProgressSaved?.();

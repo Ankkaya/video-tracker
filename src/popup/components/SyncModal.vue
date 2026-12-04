@@ -10,7 +10,7 @@ const emit = defineEmits<{
   message: [text: string, type: 'success' | 'error' | 'info']
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const { isLoggedIn } = useAuth();
 const {
   isSyncing,
@@ -32,7 +32,7 @@ const syncStatus = computed(() => {
 });
 
 const lastSyncTime = computed(() => (
-  syncMeta.value.lastSyncAt ? new Date(syncMeta.value.lastSyncAt).toLocaleString() : ''
+  syncMeta.value.lastSyncAt ? new Date(syncMeta.value.lastSyncAt).toLocaleString(locale.value) : ''
 ));
 
 watch(show, (visible) => {

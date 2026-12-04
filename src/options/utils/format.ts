@@ -8,18 +8,18 @@ export function formatTime(seconds: number): string {
 }
 
 /** 时间戳 -> 友好显示 */
-export function formatDate(timestamp: number): string {
-  const now = Date.now();
+export function formatDate(timestamp: number, locale = navigator.language, now = Date.now()): string {
   const diff = now - timestamp;
   const minutes = Math.floor(diff / 60000);
   const hours = Math.floor(diff / 3600000);
   const days = Math.floor(diff / 86400000);
 
-  if (minutes < 1) return '刚刚';
-  if (minutes < 60) return `${minutes}分钟前`;
-  if (hours < 24) return `${hours}小时前`;
-  if (days < 7) return `${days}天前`;
-  return new Date(timestamp).toLocaleDateString('zh-CN');
+  const relative = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+  if (minutes < 1) return relative.format(0, 'second');
+  if (minutes < 60) return relative.format(-minutes, 'minute');
+  if (hours < 24) return relative.format(-hours, 'hour');
+  if (days < 7) return relative.format(-days, 'day');
+  return new Date(timestamp).toLocaleDateString(locale);
 }
 
 /** Date -> YYYY-MM-DD */

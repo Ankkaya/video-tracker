@@ -19,7 +19,7 @@ The descriptions and screenshots below reflect version 0.0.14 (2026-10-20).
 - Existing records keep tracking progress even with automatic recording off or the site excluded. Pause, end and video switches trigger saves; only actual playback counts toward the threshold for new records.
 - A four-step first-use tour introduces records, automatic recording, the viewing threshold and shortcuts. Skip, resume or restart it at any time.
 - Add a domain or HTTP/HTTPS webpage URL to the site exclusion list to stop automatically adding new records for its domain and subdomains. Remove it to restore recording when the global switch is on. Existing records stay and continue tracking progress.
-- Choose Chinese or English and a light, dark or system theme.
+- Choose Simplified Chinese, Traditional Chinese, English, Spanish, German or French, and a light, dark or system theme.
 - Sign in and set a separate sync encryption password for optional end-to-end encrypted sync of records, site rules and deletion markers. The sync password is not uploaded.
 - Open the feedback page from the popup or options. Send up to 500 characters, one optional PNG/JPG/WebP image up to 5 MB and an optional email. No sign-in is required. A signed-in email is prefilled but editable or removable. The first submission requires confirming the purpose; failures keep your draft, and success shows a short message.
 

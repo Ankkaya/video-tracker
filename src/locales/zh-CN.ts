@@ -134,7 +134,7 @@ export default {
       reset: '🔄 重置',
       totalCount: '共 {count} 条记录，第 {current}/{total} 页',
       selectedCount: '已选 {count} 条',
-      deleteSelected: '🗑️ 删除选中',
+      deleteSelected: '删除选中',
       clearSelection: '取消选择',
       selectAllCurrent: '全选当前页',
       confirmDeleteTitle: '确认删除',

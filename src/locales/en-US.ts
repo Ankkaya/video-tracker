@@ -134,7 +134,7 @@ export default {
       reset: '🔄 Reset',
       totalCount: 'Total {count} records, page {current}/{total}',
       selectedCount: '{count} selected',
-      deleteSelected: '🗑️ Delete Selected',
+      deleteSelected: 'Delete Selected',
       clearSelection: 'Clear Selection',
       selectAllCurrent: 'Select All on Current Page',
       confirmDeleteTitle: 'Confirm Delete',

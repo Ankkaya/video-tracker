@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "VideoTracker"
+  },
+  "extensionDescription": {
+    "message": "Enregistrez et reprenez vos vidéos. Stockage local sans compte. Synchronisation cloud chiffrée de bout en bout en option."
+  },
+  "manualSaveDescription": {
+    "message": "Enregistrer manuellement la vidéo en cours"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extensionName": {
+    "message": "VideoTracker"
+  },
+  "extensionDescription": {
+    "message": "Videofortschritt speichern und fortsetzen. Lokal ohne Konto. Optionale Ende-zu-Ende-verschlüsselte Cloud-Synchronisierung."
+  },
+  "manualSaveDescription": {
+    "message": "Aktuellen Videoeintrag manuell speichern"
+  }
+}
