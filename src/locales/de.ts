@@ -102,6 +102,7 @@ export default {
       syncStatusLoggedIn: 'Angemeldet', syncStatusSyncing: 'Wird synchronisiert…', syncStatusSuccess: 'Synchronisierung erfolgreich',
       syncStatusError: 'Synchronisierung fehlgeschlagen', login: 'Anmelden', logout: 'Abmelden', lastSync: 'Zuletzt synchronisiert',
       autoSync: 'Automatisch synchronisieren', autoSyncDesc: 'Lokale Einträge automatisch mit der Cloud synchronisieren',
+      seriesSyncNote: 'Seriendetails und Zuordnungen bleiben auf diesem Gerät. Die Synchronisierung ist für die nächste Version geplant.',
       autoSyncEncryptedDesc: 'Die verschlüsselte Synchronisierung ist aktiv. Unverschlüsselte Hintergrund-Uploads werden übersprungen. Entsperre die Synchronisierung, um verschlüsselte Daten manuell abzugleichen.',
       encryptedSyncTitle: 'Verschlüsselte Synchronisierung', resetSyncEntry: 'Sync-Passwort vergessen? Cloud-Daten zurücksetzen',
       resetSyncTitle: 'Cloud-Synchronisierung zurücksetzen', resetSyncWarningTitle: 'Vorhandene Cloud-Daten werden ersetzt',

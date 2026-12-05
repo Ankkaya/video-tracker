@@ -86,6 +86,7 @@ export default {
       syncStatusNotSynced: '尚未同步', syncStatusNotLoggedIn: '尚未登入', syncLoginRequired: '請先登入', syncStatusLoggedIn: '已登入',
       syncStatusSyncing: '同步中…', syncStatusSuccess: '同步成功', syncStatusError: '同步失敗', login: '登入', logout: '登出', lastSync: '上次同步',
       autoSync: '自動同步', autoSyncDesc: '自動將本機紀錄同步至雲端',
+      seriesSyncNote: '劇集資料與分類目前僅儲存在此裝置，下個版本將支援同步。',
       autoSyncEncryptedDesc: '已啟用加密同步，背景程式將略過明文上傳。請解鎖後手動同步加密資料。',
       encryptedSyncTitle: '加密雲端同步', resetSyncEntry: '忘記同步密碼？重設雲端資料', resetSyncTitle: '重設雲端同步',
       resetSyncWarningTitle: '現有雲端資料將被取代', resetSyncWarning: '此裝置的紀錄與網站規則會保留並重新上傳。僅儲存在雲端的資料將無法復原。',

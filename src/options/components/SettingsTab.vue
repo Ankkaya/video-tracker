@@ -499,7 +499,7 @@ function getSyncStatusActionText() {
         <div class="section-header">
           <div class="setting-info">
             <NText depth="3" style="font-size: 13px">
-              {{ t('options.settings.syncDesc') }}
+              {{ t('options.settings.syncDesc') }}（{{ t('options.settings.seriesSyncNote') }}）
             </NText>
           </div>
         </div>

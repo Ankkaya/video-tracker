@@ -187,6 +187,7 @@ export default {
       lastSync: 'Last synced',
       autoSync: 'Auto Sync',
       autoSyncDesc: 'Automatically sync local records to the cloud',
+      seriesSyncNote: 'Series details and assignments are stored on this device. Sync support is planned for the next version.',
       autoSyncEncryptedDesc: 'Encrypted sync is enabled, so background plaintext uploads are skipped. Unlock to sync encrypted data manually.',
       encryptedSyncTitle: 'Encrypted Cloud Sync',
       resetSyncEntry: 'Forgot sync password? Reset cloud data',

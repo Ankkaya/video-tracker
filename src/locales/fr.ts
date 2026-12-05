@@ -99,6 +99,7 @@ export default {
       syncStatusSuccess: 'Synchronisation réussie', syncStatusError: 'Échec de la synchronisation', login: 'Se connecter',
       logout: 'Se déconnecter', lastSync: 'Dernière synchronisation', autoSync: 'Synchronisation automatique',
       autoSyncDesc: 'Synchroniser automatiquement les données locales avec le cloud',
+      seriesSyncNote: 'Les informations et les associations de séries restent sur cet appareil. Leur synchronisation est prévue dans la prochaine version.',
       autoSyncEncryptedDesc: 'La synchronisation chiffrée est activée : les envois non chiffrés en arrière-plan sont ignorés. Déverrouillez pour synchroniser manuellement les données chiffrées.',
       encryptedSyncTitle: 'Synchronisation chiffrée', resetSyncEntry: 'Mot de passe de synchronisation oublié ? Réinitialiser les données cloud',
       resetSyncTitle: 'Réinitialiser la synchronisation', resetSyncWarningTitle: 'Les données cloud existantes seront remplacées',

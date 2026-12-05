@@ -97,6 +97,7 @@ export default {
       syncStatusSyncing: 'Sincronizando…', syncStatusSuccess: 'Sincronización completada', syncStatusError: 'Error de sincronización',
       login: 'Iniciar sesión', logout: 'Cerrar sesión', lastSync: 'Última sincronización', autoSync: 'Sincronización automática',
       autoSyncDesc: 'Sincroniza automáticamente los registros locales con la nube',
+      seriesSyncNote: 'Los datos y las asignaciones de series se guardan en este dispositivo. Está previsto sincronizarlos en la próxima versión.',
       autoSyncEncryptedDesc: 'La sincronización cifrada está activada y se omiten las subidas sin cifrar en segundo plano. Desbloquea para sincronizar los datos cifrados manualmente.',
       encryptedSyncTitle: 'Sincronización cifrada', resetSyncEntry: '¿Olvidaste la contraseña de sincronización? Restablecer datos en la nube',
       resetSyncTitle: 'Restablecer sincronización', resetSyncWarningTitle: 'Se reemplazarán los datos existentes en la nube',

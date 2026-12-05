@@ -187,6 +187,7 @@ export default {
       lastSync: '上次同步',
       autoSync: '自动同步',
       autoSyncDesc: '自动同步本地记录到云端',
+      seriesSyncNote: '剧集资料和归类当前仅保存在本机，下个版本将支持同步。',
       autoSyncEncryptedDesc: '已启用加密同步后，后台会跳过旧明文上传；请解锁后手动加密同步',
       encryptedSyncTitle: '加密云同步',
       resetSyncEntry: '忘记同步密码？重置云端数据',
