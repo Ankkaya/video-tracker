@@ -1,4 +1,6 @@
-Current source 0.0.14 update notes (2026-10-20)
+Current source 0.0.16 update notes (2026-12-05)
+• Manually assign records to series, browse by season and edit episode numbers. Series data stays on this device.
+
 • Continuous progress tracking with actual-playback thresholds for new records and saves on pause, end and video switches.
 • Watching and Completed views, manual completion controls, resume and watch-again actions; the popup focuses on unfinished videos.
 • Four-step first-use tour, site icons, refreshed records layout, shortcut settings and popup.

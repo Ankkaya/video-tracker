@@ -59,6 +59,26 @@ if (previewState === 'series') {
   storage.video_tracker_records = records;
   storage[SERIES_STORAGE_KEY] = library;
 }
+if (previewState === 'series-showcase') {
+  // Public catalogue metadata from TVmaze, without personal viewing history.
+  const catalogue = [
+    { id: 'stranger-things', zhName: '怪奇物语', enName: 'Stranger Things', year: '2016' },
+    { id: 'breaking-bad', zhName: '绝命毒师', enName: 'Breaking Bad', year: '2008' },
+    { id: 'game-of-thrones', zhName: '权力的游戏', enName: 'Game of Thrones', year: '2011' },
+    { id: 'the-last-of-us', zhName: '最后生还者', enName: 'The Last of Us', year: '2023' },
+  ];
+  const library: SeriesLibrary = {
+    series: catalogue.map(({ id, zhName, enName, year }) => ({
+      id,
+      name: zh ? zhName : enName,
+      year,
+      poster: `/scripts/store-preview/posters/${id}.jpg`,
+    })),
+    links: [],
+  };
+  storage.video_tracker_records = [];
+  storage[SERIES_STORAGE_KEY] = library;
+}
 // Only the interactive series preview keeps edits. Screenshot fixtures stay reproducible.
 const previewDataKeys = ['video_tracker_records', SERIES_STORAGE_KEY] as const;
 function previewKey(key: string) { return 'videotracker-preview:series:' + lang + ':' + key; }

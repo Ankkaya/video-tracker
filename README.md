@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-最近发布版本：`0.0.15`（发布于 2026-11-09）。[下载最新版 Chrome / Edge 安装包](https://github.com/Ankkaya/video-tracker/releases/download/v0.0.15/video-tracker-0.0.15-chrome-mv3.zip) · [更新说明与校验文件](https://github.com/Ankkaya/video-tracker/releases/tag/v0.0.15)。
+最近发布版本：`0.0.16`（发布于 2026-12-05）。[下载最新版 Chrome / Edge 安装包](https://github.com/Ankkaya/video-tracker/releases/download/v0.0.16/video-tracker-0.0.16-chrome-mv3.zip) · [更新说明与校验文件](https://github.com/Ankkaya/video-tracker/releases/tag/v0.0.16)。
 
 [官方网站](https://video-tracker.ankkaya.top/) · [English website](https://video-tracker.ankkaya.top/en/) · [隐私政策](https://video-tracker.ankkaya.top/privacy-policy.html) · [问题反馈](https://github.com/Ankkaya/video-tracker/issues)
 
@@ -22,6 +22,10 @@
 - **首次使用引导** — 四步了解记录、自动记录、最低观看时长与快捷键，可跳过、继续或重新查看。
 - **问题反馈** — 无需登录即可发送最多 500 字、一张不超过 5 MB 的 PNG/JPG/WebP 图片及可选邮箱，首次提交前确认用途。
 - **多语言与主题** — 支持简体中文、繁体中文、英文、西班牙语、德语、法语，以及浅色、深色、跟随系统主题。
+
+### 剧集汇总
+
+在「记录管理」中选择一条或多条记录，点击「归入剧集」，选择已有剧集或输入新剧名。季数和集号可留空，同一条记录可归入多个剧集。在「剧集汇总」中可按季查看、编辑集号和打开播放来源。移除最后一条记录会保留空剧集，删除剧集后原始观看记录仍保留。剧集资料和归类仅保存在本机。
 
 ### 界面预览
 

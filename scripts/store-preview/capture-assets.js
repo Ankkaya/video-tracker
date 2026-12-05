@@ -41,6 +41,15 @@ try {
     await page.getByText('0/1', { exact: false }).waitFor();
     if (await page.locator('.feedback-receipt').count()) throw new Error('Feedback references must not be displayed');
     await capture(locale, '05-feedback');
+    await page.goto(`${url}&state=series-showcase`);
+    await page.getByRole('button', { name: zh ? '剧集汇总' : 'Series', exact: true }).click();
+    await page.locator('.series-card').first().waitFor();
+    await page.locator('.series-card img').evaluateAll(async images => {
+      if (images.length !== 4) throw new Error('Expected four series posters');
+      await Promise.all(images.map(image => image.decode()));
+    });
+    await capture(locale, '06-series');
+    await page.screenshot({ path: resolve(root, 'landing/assets', `series-${locale}.png`), animations: 'disabled' });
     await page.goto(`${url}&view=popup`);
     await page.getByText(zh ? '摄影入门：光线与构图' : 'Photography essentials: light and composition', { exact: true }).waitFor();
     await capture(locale, '04-popup');

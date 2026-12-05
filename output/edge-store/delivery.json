@@ -1,7 +1,7 @@
 {
-  "version": "0.0.14",
-  "date": "2026-10-20",
-  "status": "in_review",
+  "version": "0.0.16",
+  "date": "2026-12-05",
+  "status": "repository_materials_updated_not_uploaded",
   "locales": [
     "zh-CN",
     "en-US"
@@ -10,7 +10,7 @@
   "screenshotOrder": [
     "01-records-1280x800.png",
     "02-settings-1280x800.png",
-    "03-sites-1280x800.png",
+    "06-series-1280x800.png",
     "04-popup-1280x800.png",
     "05-feedback-1280x800.png"
   ],
@@ -19,17 +19,18 @@
   "privacyPolicy": "https://video-tracker.ankkaya.top/privacy-policy.html",
   "support": "https://github.com/Ankkaya/video-tracker/issues",
   "preview": "index.html",
-  "packageStatus": "Published as a GitHub Release; not uploaded to either extension store by this workflow.",
-  "package": "releases/video-tracker-0.0.14-chrome-mv3.zip",
-  "sha256": "e40ac443423b4618ea628c484e16b5bc2b1f8611d3b2034324d0ab00be3e8903",
-  "bytes": 465916,
-  "historicalDelivery": "archive/delivery-before-2026-10-20.json",
+  "packageStatus": "Latest version built locally; not uploaded to either store or published as a GitHub Release.",
+  "package": "releases/video-tracker-0.0.16-chrome-mv3.zip",
+  "sha256": "f52ddf23c6fae8470f3f37173294606556f6dd73b8b1e54f2a38bb12e42a9cb4",
+  "bytes": 509698,
+  "historicalDelivery": "archive/delivery-before-2026-12-05.json",
   "pending": [
-    "Await store review result."
+    "Verify authentication and sync with the formal extension ID.",
+    "Upload localized descriptions, screenshots and updated privacy disclosures when authorized.",
+    "Submit for store review when authorized."
   ],
-  "sourceScope": "Version 0.0.14 source and materials dated 2026-10-20. Store submission status is separate from GitHub publication.",
-  "release": "https://github.com/Ankkaya/video-tracker/releases/tag/v0.0.14",
-  "submission": {
+  "sourceScope": "Version 0.0.16 source and materials dated 2026-12-05. Store submission status is separate from GitHub publication.",
+  "historicalSubmission": {
     "version": "0.0.14",
     "date": "2026-10-20",
     "submittedAt": "2026-10-20T08:19:10.465Z",

@@ -16,3 +16,11 @@ VideoTracker saves and restores video progress. Local use needs no account. Auto
 
 Feedback is readable by the developer and separate from encrypted sync. Remote thumbnails can load with sync off. See the privacy policy for account/connection data and deletion requests. Supply sync test credentials only in private review fields.
 ```
+
+## 剧集汇总验证
+
+1. 在记录管理页多选记录并归入新剧集，季数和集号留空也可保存。
+2. 将同一记录加入另一部剧集，确认两个剧集均显示这条记录。
+3. 在剧集详情中编辑季数和集号，打开来源标题并验证播放页。
+4. 移除最后一条记录，确认空剧集仍保留。删除剧集后，在记录管理页确认原始记录仍可查看。
+5. 在云端同步说明中核对剧集资料与归类仅保存在本机。

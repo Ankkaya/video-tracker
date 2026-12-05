@@ -11,6 +11,8 @@ We store video page URLs, titles, playback position and duration, viewing timest
 
 If you choose to register or sign in, the configured Supabase service processes your email, account identifier, authentication credentials and session information. OAuth providers such as Google or GitHub process authorization according to their own policies. Access and refresh tokens are stored locally to maintain your session. Account authentication passwords are sent to the authentication service over HTTPS; they are different from your sync encryption password.
 
+Series names, years, posters, season and episode numbers, and assignments are stored in the extension on this device. Deleting a series removes its details and assignments while keeping its original watch records.
+
 ### Optional encrypted sync
 When you enable sync or use manual sync, viewing records, site rules and deletion markers are encrypted on your device before being sent to the developer-configured Supabase project. This is not a database hosted in your own Supabase account. The service stores account metadata, ciphertext, password-protected data keys, salts and encryption parameters. Your sync encryption password is not uploaded. A data key is remembered locally. Encryption protects the contents of synced records; it does not conceal account metadata or ordinary connection metadata such as IP addresses from service providers.
 
@@ -41,6 +43,8 @@ VideoTracker 由 Ankkaya 发布，用于保存视频观看进度并恢复播放�
 插件在浏览器本地保存视频页面网址、标题、播放位置与时长、观看时间、缩略图网址、站点规则、删除标记和偏好设置。这是视频观看记录，并非所有访问页面的完整浏览历史。可关闭全局或单个站点的自动记录；手动记录由用户主动触发。
 
 注册或登录时，配置的 Supabase 服务处理邮箱、账号标识、认证凭据和会话信息。Google、GitHub 等 OAuth 提供方按其政策处理授权。访问令牌和刷新令牌保存在本地以维持会话。账号登录密码通过 HTTPS 发送至认证服务，与同步加密密码不同。
+
+剧集名称、年份、海报、季数、集号和归类关系保存在当前设备的扩展存储中。删除剧集会清除该剧集资料和归类关系，原始观看记录仍会保留。
 
 ### 可选加密同步
 开启同步或执行手动同步时，观看记录、站点规则和删除标记在设备端加密，再发送到开发者配置的 Supabase 项目，并非用户自己托管的 Supabase 数据库。服务保存账号元数据、密文、受密码保护的数据密钥、盐值与加密参数。同步加密密码不上传；设备会在本地记住数据密钥。加密保护同步记录的内容，但不隐藏账号元数据和服务提供方正常处理的 IP 地址等连接信息。

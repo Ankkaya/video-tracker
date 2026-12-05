@@ -1,6 +1,6 @@
 # Chrome Web Store / Edge Add-ons 上架资料
 
-适用版本：`0.0.14`。更新日期：2026-10-20。本文与配图对应 0.0.14；商店上传和审核状态独立于 GitHub Release。历史发布与审核记录保留在 `releases/` 和 `output/*-store/submission-status.json`，不代表本次素材已上传。
+适用范围：下一次发布的源码与素材草稿。更新日期：2026-12-05。提交前需要构建匹配的安装包，历史发布及审核状态见 releases/ 和 output 下的提交记录。
 
 2026-10-20 后台核实：Edge 0.0.14 的中英文图文和安装包已提交审核（In review），线上仍为 0.0.13；Chrome 后台访问被浏览器工具拒绝（Not allowed），本次资料未上传。凭证分别见 `output/edge-store/submission-status.json` 和 `output/chrome-store/materials-update-status-0.0.14.json`。
 
@@ -22,6 +22,8 @@
 Save and resume video progress across sites. Local storage, no account required. Optional end-to-end encrypted cloud sync.
 
 ## 详细描述（中文）
+
+剧集汇总：在「记录管理」中选择一条或多条记录，点击「归入剧集」，选择已有剧集或输入新剧名。季数和集号可留空，同一条记录可归入多个剧集。在「剧集汇总」中可按季查看、编辑集号和打开播放来源。移除最后一条记录会保留空剧集，删除剧集后原始观看记录仍保留。剧集资料和归类仅保存在本机。
 
 VideoTracker 帮你保存跨网站的视频观看进度，下次从上次看到的位置继续观看。本地记录无需注册或登录，也可选择登录后使用端到端加密云同步，在多台设备之间同步记录。
 
@@ -52,6 +54,8 @@ VideoTracker 帮你保存跨网站的视频观看进度，下次从上次看到�
 
 ## Detailed description (English)
 
+Series: In Records, select one or more entries and choose Assign to series. Pick an existing series or enter a new name. Season and episode numbers are optional, and a record can belong to multiple series. In Series, browse by season, edit episode numbers and open playback sources. Removing the last record keeps the empty series. Deleting a series preserves the original watch records. Series details and assignments are stored on this device.
+
 VideoTracker saves your watch progress across video sites so you can pick up where you left off. Local recording works without an account. You can also sign in and choose end-to-end encrypted cloud sync to keep records across devices.
 
 Features
@@ -61,7 +65,7 @@ Features
 • Resume watching: Open a saved record to return to the video and restore your position in supported players.
 • Continuous progress tracking: Existing records keep updating even with automatic recording off or the site excluded. Pause, end and video switches trigger saves; only actual playback counts toward the threshold for new records.
 • Watching and Completed: The popup focuses on unfinished videos. Switch status views on the records page, mark completion manually without losing position, or watch completed videos again from the beginning. Playback completion is also detected automatically.
-• Find and organize: Search titles in the popup. Filter records by title, episode and viewing date, delete individual or selected records, and identify sites by their icons.
+• Find and organize: Search titles in the popup. Filter records by title and viewing date, delete individual or selected records, and identify sites by their icons.
 • First-use tour: Four steps introduce records, automatic recording, viewing thresholds and shortcuts. Skip, resume or restart the tour.
 • Site exclusions: Supports Bilibili, YouTube, iQIYI and Tencent Video, plus generic detection on other compatible HTML5 video sites. Add a domain or webpage URL to the exclusion list to stop automatically adding new records for that domain and its subdomains. Saved records stay and continue tracking progress. Removing it restores automatic recording when the global switch is on. Manual saving still works for excluded sites. Detection and playback restoration depend on the website and player implementation.
 • Optional encrypted sync: When you sign in and enable cloud sync or use manual sync, viewing records and site rules are encrypted on your device before upload. Enter your sync encryption password on another device to unlock them.
@@ -115,7 +119,9 @@ English: Save and restore video watch progress across websites, with optional en
 
 删除与保留说明：退出登录清除本地会话和同步解锁状态，保留本地记录；卸载不会自动删除云端数据；云端重置不是账号删除。云端或账号删除可通过 GitHub Issues 联系开发者申请私下联系渠道，请勿在公开 issue 中发布密码、令牌或私人观看记录。服务提供方的备份与日志可能有单独保留周期。
 
-## 当前源码更新说明（0.0.14）
+## 当前源码更新说明（0.0.16）
+
+- 新增手动剧集归类、按季查看与集号编辑。剧集资料与归类仅保存在本机。
 
 - 新增持续进度跟踪，实际播放时长达到阈值才自动新增，暂停、结束与切换视频时及时保存。
 - 记录按观看中与已看完分类，支持手动标记完成、继续观看与从头重新观看；弹窗聚焦未看完的视频。
@@ -125,6 +131,8 @@ English: Save and restore video watch progress across websites, with optional en
 
 ## Current source update notes (English)
 
+- Manually assign records to series, browse by season and edit episode numbers. Series data stays on this device.
+
 - Continuous progress tracking with actual-playback thresholds for new records and saves on pause, end and video switches.
 - Watching and Completed views, manual completion controls, resume and watch-again actions; the popup focuses on unfinished videos.
 - Four-step first-use tour, site icons, refreshed records layout, shortcut settings and popup.
@@ -133,7 +141,7 @@ English: Save and restore video watch progress across websites, with optional en
 
 ## 商店素材
 
-- 展示实际功能：记录管理、设置、站点排除、弹窗与反馈页。两种语言各 5 张实际 Vue 界面截图，使用虚构记录和域名；反馈截图不发出请求。
+- 展示实际功能：记录管理、设置、剧集汇总、弹窗与反馈页。两种语言各 5 张实际 Vue 界面截图，使用虚构记录和域名；反馈截图不发出请求。
 - 中英文资料分别位于 `output/chrome-store/` 和 `output/edge-store/`；文案由 `scripts/generate-store-materials.mjs` 从本文件生成，更新本文件后运行 `npm run generate:store`。
 - 已有截图尺寸为 1280×800，小宣传图为 440×280，大宣传图为 1400×560。
 - 商店图标可使用 `public/icon-128.png`。
@@ -145,9 +153,18 @@ English: Save and restore video watch progress across websites, with optional en
 2. 打开支持的视频页面并开始播放，使用快捷键手动保存，确认弹窗出现记录。
 3. 在设置中开启自动记录，使用默认 30 秒阈值；在视频页面观看达到阈值后检查记录更新。
 4. 点击记录，确认打开视频页面并在支持的播放器中恢复播放位置。
-5. 打开完整记录页，切换观看中与已看完，验证手动标记保留播放位置、重新观看从头打开；验证标题、分集及日期筛选和批量删除；打开站点过滤，加入域名或网页链接，确认该域名和子域名停止自动新增记录，手动保存仍可用，已有记录继续跟踪；移出名单后恢复自动记录。
+5. 打开完整记录页，切换观看中与已看完，验证手动标记保留播放位置、重新观看从头打开；验证标题和日期筛选和批量删除；打开站点过滤，加入域名或网页链接，确认该域名和子域名停止自动新增记录，手动保存仍可用，已有记录继续跟踪；移出名单后恢复自动记录。
 6. 可选云同步需登录并设置同步加密密码；在另一台设备登录并使用同一同步密码解锁，验证记录同步。云同步审核所需的测试账号及操作说明应通过商店后台的测试说明字段单独提供，勿写入公开商店介绍。
 7. 无需登录打开反馈页，确认 0/500、图片 0/1 和 5 MB 限制及邮箱可清空。首次提交使用无私人数据的审核测试内容：取消确认不发送，同意后成功只显示简短提示；超过字数或图片限制时阻止提交。网络失败时保留草稿，恢复后可重试。登录后邮箱预填但可修改或清空。反馈内容可被开发者阅读，不属于端到端加密同步数据。
+
+
+## 剧集汇总验证
+
+1. 在记录管理页多选记录并归入新剧集，季数和集号留空也可保存。
+2. 将同一记录加入另一部剧集，确认两个剧集均显示这条记录。
+3. 在剧集详情中编辑季数和集号，打开来源标题并验证播放页。
+4. 移除最后一条记录，确认空剧集仍保留。删除剧集后，在记录管理页确认原始记录仍可查看。
+5. 在云端同步说明中核对剧集资料与归类仅保存在本机。
 
 ## 官方政策参考
 

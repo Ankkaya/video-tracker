@@ -552,12 +552,12 @@ async function saveEpisode() {
 }
 .series-grid {
   display: grid;
-  max-width: 632px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 200px));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr));
   gap: 16px;
   align-items: start;
 }
 .series-card {
+  max-width: 240px;
   position: relative;
   border-radius: 8px;
   overflow: hidden;
@@ -740,11 +740,7 @@ button:focus-visible {
     padding: 16px;
   }
   .series-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
     gap: 12px;
-  }
-  .series-card {
-    max-width: 200px;
   }
 }
 </style>

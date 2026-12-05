@@ -68,3 +68,5 @@ Privacy policy: https://video-tracker.ankkaya.top/privacy-policy.html
 Local policy source: [PRIVACY_POLICY.md](../PRIVACY_POLICY.md). Confirm that the published link matches the local policy before submission.
 
 Developer contact: https://github.com/Ankkaya/video-tracker/issues . Do not post passwords, tokens or private viewing records in public issues. Request a private contact channel when needed.
+
+Series names, years, posters, season and episode numbers, and assignments are stored on this device and excluded from cloud sync.

@@ -68,3 +68,5 @@ tabs 权限用于读取相关标签页的网址和标题，将嵌入播放器的
 本地政策来源：[PRIVACY_POLICY.md](../PRIVACY_POLICY.md)。提交前确认公开链接与本地政策一致。
 
 联系开发者：https://github.com/Ankkaya/video-tracker/issues 。请勿在公开 issue 中发布密码、令牌或私人观看记录，需要时先申请私下联系渠道。
+
+剧集名称、年份、海报、季数、集号和归类关系仅保存在当前设备，不上传云端。

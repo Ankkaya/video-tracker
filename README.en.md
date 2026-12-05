@@ -2,7 +2,7 @@
 
 [简体中文](README.md)
 
-Latest published version: `0.0.15`, released on 2026-11-09. [Download the latest Chrome / Edge package](https://github.com/Ankkaya/video-tracker/releases/download/v0.0.15/video-tracker-0.0.15-chrome-mv3.zip) · [Release notes and checksum files](https://github.com/Ankkaya/video-tracker/releases/tag/v0.0.15).
+Latest published version: `0.0.16`, released on 2026-12-05. [Download the latest Chrome / Edge package](https://github.com/Ankkaya/video-tracker/releases/download/v0.0.16/video-tracker-0.0.16-chrome-mv3.zip) · [Release notes and checksum files](https://github.com/Ankkaya/video-tracker/releases/tag/v0.0.16).
 
 [Website](https://video-tracker.ankkaya.top/en/) · [Privacy policy](https://video-tracker.ankkaya.top/privacy-policy.html) · [Support](https://github.com/Ankkaya/video-tracker/issues)
 
@@ -24,6 +24,10 @@ The descriptions and screenshots below reflect version 0.0.14 (2026-10-20).
 - Open the feedback page from the popup or options. Send up to 500 characters, one optional PNG/JPG/WebP image up to 5 MB and an optional email. No sign-in is required. A signed-in email is prefilled but editable or removable. The first submission requires confirming the purpose; failures keep your draft, and success shows a short message.
 
 Detection and playback restoration depend on the website and player. Live streams, restricted players and some third-party sites may need manual recording or may not support restoration.
+
+## Series
+
+In Records, select one or more entries and choose Assign to series. Pick an existing series or enter a new name. Season and episode numbers are optional, and a record can belong to multiple series. In Series, browse by season, edit episode numbers and open playback sources. Removing the last record keeps the empty series. Deleting a series preserves the original watch records. Series details and assignments are stored on this device.
 
 ## Interface preview
 
