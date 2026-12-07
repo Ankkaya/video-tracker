@@ -25,28 +25,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="../preview.css">
-<link rel="icon" type="image/png" href="../assets/icon-32.png">
+  <link rel="icon" type="image/png" href="../assets/icon-32.png">
 </head>
 <body>
   <!-- Navigation -->
-  <nav class="nav">
+  <nav class="nav" aria-label="Main navigation">
     <div class="container nav-inner">
-      <a href="#" class="nav-brand"><img src="../assets/icon-128.png" width="32" height="32" alt="" style="vertical-align:middle"> VideoTracker</a>
+      <a href="#" class="nav-brand"><img src="../assets/icon-128.png" width="32" height="32" alt=""> VideoTracker</a>
       <div class="nav-links">
         <a href="#features">Features</a>
         <a href="#platforms">Platforms</a>
         <a href="#privacy">Privacy</a>
         <a href="https://github.com/Ankkaya/video-tracker" target="_blank" rel="noopener">GitHub</a>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <span class="lang-switch-icon" aria-hidden="true">🌐</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
           <a href="../index.html" class="lang-option" hreflang="zh-CN">中</a>
-          <a href="./index.html" class="lang-option active" aria-current="page">EN</a>
-        </div>
+        <a href="./index.html" class="lang-option active" aria-current="page">EN</a>
       </div>
     </div>
   </nav>
 
+  <main>
   <!-- Hero -->
   <section class="hero">
     <div class="container hero-inner">
@@ -55,9 +54,7 @@
           Never Forget<br>
           <span class="gradient-text">Where You Left Off</span>
         </h1>
-        <p class="hero-desc">
-          Pick up where you left off and keep finished videos organized. Save progress across sites, mark completion or watch again from the beginning. No account needed locally; encrypted sync is optional.
-        </p>
+        <p class="hero-desc">Save your progress across video sites and pick up where you left off.</p>
         <div class="hero-actions">
           <a href="https://github.com/Ankkaya/video-tracker/releases" class="btn btn-primary" target="_blank" rel="noopener">
             Download & Install
@@ -66,11 +63,10 @@
             View Source
           </a>
         </div>
-        <p class="hero-note">For Chrome / Edge · Free & Open Source · Automatic recording is off by default</p>
-        <p class="hero-note">0.0.14 · 2026-10-20: continuous progress tracking, completion status and a first-use tour. Download the package, release notes and checksums.</p>
+        <p class="hero-note">Chrome / Edge · Free and open source</p>
       </div>
       <div class="hero-visual">
-        <figure class="product-preview"><img src="../assets/popup-en-US.png" width="380" alt="Current VideoTracker popup with unfinished videos, title search and resume"><figcaption>Current source interface · Fictional sample records</figcaption></figure>
+        <figure class="product-preview"><img src="../assets/popup-en-US.png" width="380" height="602" fetchpriority="high" alt="Current VideoTracker popup with unfinished videos, title search and resume"></figure>
       </div>
     </div>
   </section>
@@ -79,131 +75,70 @@
   <section id="features" class="features">
     <div class="container">
       <h2 class="section-title">Core Features</h2>
-      <p class="section-desc">Simple, efficient, privacy-first video progress management</p>
-      <img src="../assets/series-en-US.png" alt="Series overview" width="1280" style="display: block; max-width: 100%; height: auto; margin: 0 auto 24px" loading="lazy">
       <div class="features-grid">
         <div class="feature-card">
-          <div class="feature-icon">📺</div>
-          <h3>Series</h3>
-          <p>In Records, select one or more entries and choose Assign to series. Pick an existing series or enter a new name. Season and episode numbers are optional, and a record can belong to multiple series. In Series, browse by season, edit episode numbers and open playback sources. Removing the last record keeps the empty series. Deleting a series preserves the original watch records. Series details and assignments are stored on this device.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎯</div>
+          <div class="feature-icon" aria-hidden="true">🎯</div>
           <h3>Auto Record</h3>
-          <p>Enable to add new records after actual playback reaches your threshold. Off by default. Existing records keep updating, with saves on pause, end and video switches.</p>
+          <p>Save automatically after a set watch time. Off by default.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">⌨️</div>
+          <div class="feature-icon" aria-hidden="true">⌨️</div>
           <h3>Shortcut Save</h3>
-          <p>Save with Ctrl+Shift+V, or Command+Shift+V on Mac. Manual saving works even when automatic recording is off.</p>
+          <p>Press Ctrl+Shift+V to save, or Command+Shift+V on Mac.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🚀</div>
+          <div class="feature-icon" aria-hidden="true">🚀</div>
           <h3>One-Click Resume</h3>
-          <p>Open a record to return to its video and restore your position in supported players. Compatibility depends on the website.</p>
+          <p>Resume from your saved position on supported players.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">⏱️</div>
+          <div class="feature-icon" aria-hidden="true">⏱️</div>
           <h3>Smart Threshold</h3>
-          <p>Only actual playback counts: pauses, buffering and seeking do not. Default 30 seconds; choose 0 / 10 / 30 / 60 / 120 seconds.</p>
+          <p>Counts actual playback only. Defaults to 30 seconds.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🔍</div>
+          <div class="feature-icon" aria-hidden="true">🔍</div>
           <h3>Search & Filter</h3>
-          <p>The popup focuses on unfinished videos. Filter records by title, episode and date, recognize site icons, and delete individual or selected records.</p>
+          <p>Filter by title, episode or date, and delete in bulk.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">☁️</div>
+          <div class="feature-icon" aria-hidden="true">☁️</div>
           <h3>Encrypted Sync</h3>
-          <p>Sign in, set a sync encryption password, and upload encrypted watch records and site rules for safe cross-device restore.</p>
+          <p>Sign in to enable end-to-end encrypted sync.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">🌐</div>
-          <h3>Site Exclusions</h3>
-          <p>Exclude a domain or webpage URL and its subdomains from new automatic records. Existing records keep updating and manual saving still works. Remove the rule to restore automatic additions.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">💬</div>
-          <h3>Report a Problem</h3>
-          <p>Send up to 500 characters, one optional PNG/JPG/WebP image up to 5 MB and an optional email. Confirm the purpose before your first submission.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎨</div>
-          <h3>Language & Theme</h3>
-          <p>Choose Chinese or English, with a light, dark or system theme for your records and settings.</p>
-        </div>
-        <div class="feature-card"><div class="feature-icon">✓</div><h3>Watching & Completed</h3><p>Completion is detected automatically. Mark status manually without losing position, or watch completed videos again from the beginning.</p></div>
-        <div class="feature-card"><div class="feature-icon">🧭</div><h3>Four-Step Feature Tour</h3><p>Get started with records, automatic recording, viewing thresholds and shortcuts. Skip, resume or restart whenever you need.</p></div>
       </div>
     </div>
   </section>
-
-  <section class="interface-section"><div class="container">
-    <h2 class="section-title">Keep watching. Keep finished videos organized.</h2>
-    <p class="section-desc">Current source interface · Fictional records · Marking completion preserves your position</p>
-    <figure class="records-preview"><img src="../assets/completed-en-US.png" width="1280" height="800" loading="lazy" alt="Completed records with completion status, preserved progress and watch-again action"><figcaption>Watch a completed video again, or mark it unfinished to continue.</figcaption></figure>
-  </div></section>
 
   <!-- Platforms -->
   <section id="platforms" class="platforms">
     <div class="container">
       <h2 class="section-title">Supported Platforms</h2>
-      <p class="section-desc">Built-in adapters for mainstream video platforms with precise video info extraction</p>
       <div class="platforms-grid">
         <div class="platform-card">
-          <div class="platform-logo">📺</div>
+          <div class="platform-logo" aria-hidden="true">📺</div>
           <div class="platform-name">Bilibili</div>
           <div class="platform-domain">bilibili.com</div>
         </div>
         <div class="platform-card">
-          <div class="platform-logo">▶️</div>
+          <div class="platform-logo" aria-hidden="true">▶️</div>
           <div class="platform-name">YouTube</div>
           <div class="platform-domain">youtube.com</div>
         </div>
         <div class="platform-card">
-          <div class="platform-logo">🎬</div>
+          <div class="platform-logo" aria-hidden="true">🎬</div>
           <div class="platform-name">iQIYI</div>
           <div class="platform-domain">iqiyi.com</div>
         </div>
         <div class="platform-card">
-          <div class="platform-logo">🎞️</div>
+          <div class="platform-logo" aria-hidden="true">🎞️</div>
           <div class="platform-name">Tencent Video</div>
           <div class="platform-domain">v.qq.com</div>
         </div>
         <div class="platform-card custom">
-          <div class="platform-logo">➕</div>
+          <div class="platform-logo" aria-hidden="true">➕</div>
           <div class="platform-name">Automatic Detection</div>
           <div class="platform-domain">Other compatible HTML5 sites</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="how-it-works">
-    <div class="container">
-      <h2 class="section-title">Get Started</h2>
-      <p class="section-desc">Save and resume videos without an account</p>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>Install the Extension</h3>
-          <p>Download a published package and follow the installation guide. Local recording needs no sign-in.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>Choose How to Save</h3>
-          <p>Use the shortcut to save immediately, or enable automatic recording and choose a viewing threshold.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>Resume Watching</h3>
-          <p>Choose a video from the popup or records page to open its original page and resume in a supported player.</p>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <h3>Sync or Send Feedback</h3>
-          <p>Sign in and enable encrypted sync when you need another device. Use the extension's feedback page to report a problem.</p>
         </div>
       </div>
     </div>
@@ -213,33 +148,32 @@
   <section id="privacy" class="privacy">
     <div class="container">
       <div class="privacy-card">
-        <div class="privacy-icon">🔒</div>
+        <div class="privacy-icon" aria-hidden="true">🔒</div>
         <h2>Privacy First</h2>
-        <p class="privacy-desc">Local-first, encrypted sync only when you choose</p>
         <div class="privacy-points">
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>Records stay local by default; remote thumbnails require image requests</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>Records stay local by default. Remote thumbnails contact image services.</span>
           </div>
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>Cloud sync is optional and must be enabled after sign-in</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>Cloud sync is optional and requires sign-in.</span>
           </div>
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>Records are encrypted on-device; cloud services also process account and connection data</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>Records are encrypted on your device. The cloud service handles account and connection data.</span>
           </div>
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>Completely open source, code is auditable</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>The source code is open for review.</span>
           </div>
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>Confirmed feedback sends your text, image and entered email for developer support, separately from encrypted sync</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>Feedback, attachments and email are sent after confirmation so the developer can investigate and reply.</span>
           </div>
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>Uninstalling clears local data; contact the developer to request cloud or account deletion</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>Uninstalling clears local data. Contact the developer to delete cloud data or your account.</span>
           </div>
         </div>
       </div>
@@ -250,7 +184,6 @@
   <section class="cta">
     <div class="container cta-inner">
       <h2>Start Using VideoTracker</h2>
-      <p>Free, open source, no ads. Make binge-watching easier.</p>
       <div class="cta-actions">
         <a href="https://github.com/Ankkaya/video-tracker/releases" class="btn btn-primary" target="_blank" rel="noopener">
           View published releases
@@ -262,17 +195,16 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p><img src="../assets/icon-128.png" width="32" height="32" alt="" style="vertical-align:middle"> VideoTracker · Developed by <a href="https://github.com/Ankkaya" target="_blank" rel="noopener">Ankkaya</a></p>
+      <p><img src="../assets/icon-128.png" width="32" height="32" alt=""> VideoTracker · Developed by <a href="https://github.com/Ankkaya" target="_blank" rel="noopener">Ankkaya</a></p>
       <p class="footer-links">
         <a href="../privacy-policy.html">Full Privacy Policy</a>
-        <span>·</span>
         <a href="https://github.com/Ankkaya/video-tracker" target="_blank" rel="noopener">GitHub</a>
-        <span>·</span>
         <a href="https://github.com/Ankkaya/video-tracker/issues" target="_blank" rel="noopener">Report Issues</a>
-        <span>·</span>
         <a href="https://github.com/Ankkaya/video-tracker/releases" target="_blank" rel="noopener">Changelog</a>
       </p>
     </div>

@@ -25,28 +25,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="preview.css">
-<link rel="icon" type="image/png" href="assets/icon-32.png">
+  <link rel="icon" type="image/png" href="assets/icon-32.png">
 </head>
 <body>
   <!-- Navigation -->
-  <nav class="nav">
+  <nav class="nav" aria-label="主导航">
     <div class="container nav-inner">
-      <a href="#" class="nav-brand"><img src="assets/icon-128.png" width="32" height="32" alt="" style="vertical-align:middle"> VideoTracker</a>
+      <a href="#" class="nav-brand"><img src="assets/icon-128.png" width="32" height="32" alt=""> VideoTracker</a>
       <div class="nav-links">
         <a href="#features">功能</a>
         <a href="#platforms">平台</a>
         <a href="#privacy">隐私</a>
         <a href="https://github.com/Ankkaya/video-tracker" target="_blank" rel="noopener">GitHub</a>
-        <div class="lang-switch" role="group" aria-label="Language switcher">
-          <span class="lang-switch-icon" aria-hidden="true">🌐</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="切换语言">
           <a href="./index.html" class="lang-option active" aria-current="page">中</a>
-          <a href="./en/index.html" class="lang-option" hreflang="en">EN</a>
-        </div>
+        <a href="./en/index.html" class="lang-option" hreflang="en">EN</a>
       </div>
     </div>
   </nav>
 
+  <main>
   <!-- Hero -->
   <section class="hero">
     <div class="container hero-inner">
@@ -55,9 +54,7 @@
           再也不用记<br>
           <span class="gradient-text">看到哪一集了</span>
         </h1>
-        <p class="hero-desc">
-          接着上次的进度看，也能把已看完的视频整理好。VideoTracker 保存跨网站观看记录，支持继续观看、标记完成与从头重看。本地使用无需账号，可选端到端加密同步。
-        </p>
+        <p class="hero-desc">自动或手动保存跨网站观看进度，随时接着看。</p>
         <div class="hero-actions">
           <a href="https://github.com/Ankkaya/video-tracker/releases" class="btn btn-primary" target="_blank" rel="noopener">
             下载安装
@@ -66,11 +63,10 @@
             查看源码
           </a>
         </div>
-        <p class="hero-note">适用于 Chrome / Edge · 免费开源 · 自动记录默认关闭</p>
-        <p class="hero-note">0.0.14 · 2026-10-20：持续进度跟踪、完成状态与首次使用引导。下载页提供安装包、更新说明与校验文件。</p>
+        <p class="hero-note">Chrome / Edge · 免费开源</p>
       </div>
       <div class="hero-visual">
-        <figure class="product-preview"><img src="assets/popup-zh-CN.png" width="380" alt="VideoTracker 当前弹窗：未看完的视频、标题搜索与继续观看"><figcaption>当前源码界面 · 虚构示例记录</figcaption></figure>
+        <figure class="product-preview"><img src="assets/popup-zh-CN.png" width="380" height="602" fetchpriority="high" alt="VideoTracker 当前弹窗：未看完的视频、标题搜索与继续观看"></figure>
       </div>
     </div>
   </section>
@@ -79,131 +75,70 @@
   <section id="features" class="features">
     <div class="container">
       <h2 class="section-title">核心功能</h2>
-      <p class="section-desc">简单、高效、隐私优先的视频进度管理</p>
-      <img src="assets/series-zh-CN.png" alt="剧集汇总界面" width="1280" style="display: block; max-width: 100%; height: auto; margin: 0 auto 24px" loading="lazy">
       <div class="features-grid">
         <div class="feature-card">
-          <div class="feature-icon">📺</div>
-          <h3>剧集汇总</h3>
-          <p>在「记录管理」中选择一条或多条记录，点击「归入剧集」，选择已有剧集或输入新剧名。季数和集号可留空，同一条记录可归入多个剧集。在「剧集汇总」中可按季查看、编辑集号和打开播放来源。移除最后一条记录会保留空剧集，删除剧集后原始观看记录仍保留。剧集资料和归类仅保存在本机。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎯</div>
+          <div class="feature-icon" aria-hidden="true">🎯</div>
           <h3>自动记录</h3>
-          <p>开启后按实际播放时长新增记录，默认关闭。已有记录持续跟踪，暂停、结束或切换视频时及时保存。</p>
+          <p>达到设定时长后自动保存，默认关闭。</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">⌨️</div>
+          <div class="feature-icon" aria-hidden="true">⌨️</div>
           <h3>快捷键保存</h3>
-          <p>按 Ctrl+Shift+V 保存当前进度，Mac 使用 Command+Shift+V。自动记录关闭时也可手动保存。</p>
+          <p>按 Ctrl+Shift+V 保存进度，Mac 使用 Command+Shift+V。</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🚀</div>
+          <div class="feature-icon" aria-hidden="true">🚀</div>
           <h3>一键继续观看</h3>
-          <p>点击记录打开原视频页面，在支持的播放器中恢复上次进度；兼容性取决于网站实现。</p>
+          <p>打开原视频，在支持的播放器中恢复进度。</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">⏱️</div>
+          <div class="feature-icon" aria-hidden="true">⏱️</div>
           <h3>智能阈值</h3>
-          <p>实际播放满 30 秒才自动新增记录，暂停、缓冲和跳转不累计。可选 0 / 10 / 30 / 60 / 120 秒。</p>
+          <p>仅累计实际播放时长，默认 30 秒。</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">🔍</div>
+          <div class="feature-icon" aria-hidden="true">🔍</div>
           <h3>搜索筛选</h3>
-          <p>弹窗聚焦未看完的视频；记录页按标题、分集和日期筛选，配有站点图标，支持单条与批量删除。</p>
+          <p>按标题、分集和日期筛选，支持批量删除。</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">☁️</div>
+          <div class="feature-icon" aria-hidden="true">☁️</div>
           <h3>加密同步</h3>
-          <p>登录后设置同步加密密码，观看记录和站点规则会加密后上传，在多台设备之间安全恢复进度。</p>
+          <p>登录后可启用端到端加密同步。</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">🌐</div>
-          <h3>站点排除</h3>
-          <p>输入域名或网页链接，停止该域名及子域名自动新增。已有记录继续更新，手动保存仍可用，移出名单后恢复自动新增。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">💬</div>
-          <h3>反馈问题</h3>
-          <p>插件内填写最多 500 字，可附一张不超过 5 MB 的 PNG/JPG/WebP 图片及邮箱。首次提交前确认用途。</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎨</div>
-          <h3>语言与主题</h3>
-          <p>中文和英文界面，浅色、深色或跟随系统主题，让查看记录和调整设置更顺手。</p>
-        </div>
-        <div class="feature-card"><div class="feature-icon">✓</div><h3>观看中与已看完</h3><p>自动识别播放完成，也可手动标记状态，保留播放位置。已看完的视频支持从头重新观看。</p></div>
-        <div class="feature-card"><div class="feature-icon">🧭</div><h3>四步上手引导</h3><p>首次安装逐步了解记录、自动记录、最低观看时长与快捷键。可跳过、继续，或随时重新查看。</p></div>
       </div>
     </div>
   </section>
-
-  <section class="interface-section"><div class="container">
-    <h2 class="section-title">接着看，也能整理已看完</h2>
-    <p class="section-desc">当前源码真实界面 · 虚构示例记录 · 手动标记完成会保留播放位置</p>
-    <figure class="records-preview"><img src="assets/completed-zh-CN.png" width="1280" height="800" loading="lazy" alt="已看完记录页，显示完成标记、保留的进度与重新观看操作"><figcaption>从已看完记录重新观看，或标记为未看完后继续。</figcaption></figure>
-  </div></section>
 
   <!-- Platforms -->
   <section id="platforms" class="platforms">
     <div class="container">
       <h2 class="section-title">支持平台</h2>
-      <p class="section-desc">内置主流视频平台适配器，精确提取视频信息</p>
       <div class="platforms-grid">
         <div class="platform-card">
-          <div class="platform-logo">📺</div>
+          <div class="platform-logo" aria-hidden="true">📺</div>
           <div class="platform-name">哔哩哔哩</div>
           <div class="platform-domain">bilibili.com</div>
         </div>
         <div class="platform-card">
-          <div class="platform-logo">▶️</div>
+          <div class="platform-logo" aria-hidden="true">▶️</div>
           <div class="platform-name">YouTube</div>
           <div class="platform-domain">youtube.com</div>
         </div>
         <div class="platform-card">
-          <div class="platform-logo">🎬</div>
+          <div class="platform-logo" aria-hidden="true">🎬</div>
           <div class="platform-name">爱奇艺</div>
           <div class="platform-domain">iqiyi.com</div>
         </div>
         <div class="platform-card">
-          <div class="platform-logo">🎞️</div>
+          <div class="platform-logo" aria-hidden="true">🎞️</div>
           <div class="platform-name">腾讯视频</div>
           <div class="platform-domain">v.qq.com</div>
         </div>
         <div class="platform-card custom">
-          <div class="platform-logo">➕</div>
+          <div class="platform-logo" aria-hidden="true">➕</div>
           <div class="platform-name">通用识别</div>
           <div class="platform-domain">其他兼容 HTML5 视频网站</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="how-it-works">
-    <div class="container">
-      <h2 class="section-title">开始使用</h2>
-      <p class="section-desc">无需账号即可保存和继续观看</p>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <h3>安装扩展</h3>
-          <p>按说明安装扩展。首次使用的四步引导介绍记录、自动记录、最低观看时长与快捷键，可跳过或重看。</p>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <h3>选择记录方式</h3>
-          <p>使用快捷键立即保存，或在设置中开启自动记录，选择最低观看时长。</p>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <h3>继续观看</h3>
-          <p>从弹窗或记录管理页选择视频，打开原页面，在支持的播放器中恢复进度。</p>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <h3>按需同步与反馈</h3>
-          <p>跨设备使用可登录并启用加密同步；遇到问题可从插件内反馈页联系开发者。</p>
         </div>
       </div>
     </div>
@@ -213,33 +148,32 @@
   <section id="privacy" class="privacy">
     <div class="container">
       <div class="privacy-card">
-        <div class="privacy-icon">🔒</div>
+        <div class="privacy-icon" aria-hidden="true">🔒</div>
         <h2>隐私优先</h2>
-        <p class="privacy-desc">本地优先，加密同步可控</p>
         <div class="privacy-points">
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>观看记录默认保存在本地；加载远程封面会请求图片服务</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>记录默认存于本机，远程封面会请求图片服务。</span>
           </div>
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>云端同步为可选功能，需要登录并主动开启</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>云端同步需登录并主动开启。</span>
           </div>
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>同步记录在设备端加密；云服务还处理账号及连接信息</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>记录在设备端加密，云服务处理账号和连接信息。</span>
           </div>
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>完全开源，代码可审计</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>代码开源，可审计。</span>
           </div>
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>确认后才发送反馈文字、图片和填写的邮箱，供开发者排查与回复；反馈独立于加密同步</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>确认后发送反馈内容、附件和邮箱，供开发者排查与回复。</span>
           </div>
           <div class="privacy-point">
-            <span class="check">✓</span>
-            <span>卸载清除本地数据；云端数据或账号删除可联系开发者申请</span>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>卸载会清除本地数据。删除云端数据或账号可联系开发者。</span>
           </div>
         </div>
       </div>
@@ -250,7 +184,6 @@
   <section class="cta">
     <div class="container cta-inner">
       <h2>开始使用 VideoTracker</h2>
-      <p>免费、开源、无广告。让追剧更轻松。</p>
       <div class="cta-actions">
         <a href="https://github.com/Ankkaya/video-tracker/releases" class="btn btn-primary" target="_blank" rel="noopener">
           查看已发布版本
@@ -262,17 +195,16 @@
     </div>
   </section>
 
+  </main>
+
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <p><img src="assets/icon-128.png" width="32" height="32" alt="" style="vertical-align:middle"> VideoTracker · 由 <a href="https://github.com/Ankkaya" target="_blank" rel="noopener">Ankkaya</a> 开发</p>
+      <p><img src="assets/icon-128.png" width="32" height="32" alt=""> VideoTracker · 由 <a href="https://github.com/Ankkaya" target="_blank" rel="noopener">Ankkaya</a> 开发</p>
       <p class="footer-links">
         <a href="privacy-policy.html">完整隐私政策</a>
-        <span>·</span>
         <a href="https://github.com/Ankkaya/video-tracker" target="_blank" rel="noopener">GitHub</a>
-        <span>·</span>
         <a href="https://github.com/Ankkaya/video-tracker/issues" target="_blank" rel="noopener">反馈问题</a>
-        <span>·</span>
         <a href="https://github.com/Ankkaya/video-tracker/releases" target="_blank" rel="noopener">更新日志</a>
       </p>
     </div>
