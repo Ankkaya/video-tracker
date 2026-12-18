@@ -1,0 +1,64 @@
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--accent); border-color: currentColor; }
+.theme-toggle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  background: none;
+}
+:root[data-theme="dark"] .moon,
+:root[data-theme="light"] .sun { display: none; }
+
+:root[data-theme="dark"], :root[data-theme="dark"] .nav {
+  color-scheme: dark;
+  --ink: #f4f5fa;
+  --dim: #b9c1d2;
+  --muted: var(--dim);
+  --line: #303440;
+  --surface: #14161d;
+  --accent: #a5afff;
+  --accent-dark: #c4caff;
+  --blue: var(--accent);
+  --pale: #212742;
+}
+[data-theme="dark"] body { background: #08090c; }
+[data-theme="dark"] .nav { background: rgb(8 9 12 / 96%); }
+[data-theme="dark"] .hero { background: linear-gradient(145deg,#151931,#08090c 75%); }
+[data-theme="dark"] .wrap .hero { background: linear-gradient(120deg,#1b2040,#11151e 65%,#102825); }
+[data-theme="dark"] :is(.btn-secondary,.product-preview,.card,.popular,form,#results) {
+  background: var(--surface);
+  border-color: var(--line);
+}
+[data-theme="dark"] :is(.btn-primary,.lang-option.active,form button) { background: #4959db; color: white; }
+[data-theme="dark"] :is(.btn-primary,form button):hover { background: #5665e6; }
+[data-theme="dark"] .footer a:hover { color: var(--accent-dark); }
+[data-theme="dark"] .check { color: #65dcb4; }
+[data-theme="dark"] .card:nth-child(even) svg { background: #14312b; stroke: #65dcb4; }
+[data-theme="dark"] input { color: var(--ink); background: transparent; }
+[data-theme="dark"] input::placeholder { color: var(--dim); }
+
+@media (max-width: 650px) {
+  .nav-inner { grid-template-columns: minmax(0,1fr) auto auto; }
+  .theme-toggle { width: 34px; height: 34px; padding: 6px; }
+}
+@media (max-width: 365px) {
+  .nav-inner { column-gap: 4px; }
+  .nav-brand { font-size: 14px; gap: 4px; }
+  .lang-option { min-width: 29px; }
+}

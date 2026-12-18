@@ -26,6 +26,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../navigation.css">
+  <link rel="stylesheet" href="../footer.css">
+  <link rel="stylesheet" href="../theme.css">
+  <script src="../theme.js"></script>
   <link rel="icon" type="image/png" href="../assets/icon-32.png">
   <script type="application/ld+json">
   {
@@ -45,6 +49,7 @@
     }
   }
   </script>
+  <script defer src="../install.js"></script>
 </head>
 <body>
   <!-- Navigation -->
@@ -58,6 +63,12 @@
         <a href="#faq">FAQ</a>
         <a href="https://github.com/Ankkaya/video-tracker" target="_blank" rel="noopener">GitHub</a>
       </div>
+      <button class="theme-toggle" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+        </svg>
+      </button>
       <div class="lang-switch" role="group" aria-label="Language switcher">
           <a href="../index.html" class="lang-option" hreflang="zh-CN">中</a>
         <a href="./index.html" class="lang-option active" aria-current="page">EN</a>
@@ -76,15 +87,14 @@
         </h1>
         <p class="hero-desc">VideoTracker is a free, open-source video progress tracker for Chrome and Edge. Turn on automatic recording to save your place on YouTube, Bilibili and other sites in one list. Click an entry to resume playback on supported players.</p>
         <div class="hero-actions">
-          <a href="https://github.com/Ankkaya/video-tracker/releases" class="btn btn-primary" target="_blank" rel="noopener"
-             data-umami-event="releases-click" data-umami-event-placement="hero" data-umami-event-language="en">
-            Download & Install
+          <a id="online-install" href="docs/install/" class="btn btn-primary" target="_blank" rel="noopener"
+             data-umami-event="help-install-click" data-umami-event-placement="hero" data-umami-event-language="en">
+            Install Online
           </a>
           <a href="https://github.com/Ankkaya/video-tracker" class="btn btn-secondary" target="_blank" rel="noopener">
             View Source
           </a>
         </div>
-        <p class="hero-note">Saved locally by default · No account required</p>
       </div>
       <div class="hero-visual">
         <figure class="product-preview"><img src="../assets/popup-en-US.png" width="380" height="602" fetchpriority="high" alt="Current VideoTracker popup with unfinished videos, title search and resume"></figure>
@@ -95,7 +105,7 @@
   <!-- Features -->
   <section id="features" class="features">
     <div class="container">
-      <h2 class="section-title">Core Features</h2>
+      <h2 class="section-title"><span aria-hidden="true">🧩</span>Core Features</h2>
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon" aria-hidden="true">🎯</div>
@@ -134,7 +144,7 @@
   <!-- Platforms -->
   <section id="platforms" class="platforms">
     <div class="container">
-      <h2 class="section-title">Supported Platforms</h2>
+      <h2 class="section-title"><span aria-hidden="true">🌐</span>Supported Platforms</h2>
       <div class="platforms-grid">
         <div class="platform-card">
           <div class="platform-logo" aria-hidden="true">📺</div>
@@ -169,8 +179,7 @@
   <section id="privacy" class="privacy">
     <div class="container">
       <div class="privacy-card">
-        <div class="privacy-icon" aria-hidden="true">🔒</div>
-        <h2>Privacy First</h2>
+        <h2 class="section-title"><span aria-hidden="true">🔒</span>Privacy First</h2>
         <div class="privacy-points">
           <div class="privacy-point">
             <span class="check" aria-hidden="true">✓</span>
@@ -202,7 +211,7 @@
   </section>
 
   <section class="container faq" id="faq">
-    <h2 class="section-title">Frequently asked questions</h2>
+    <h2 class="section-title"><span aria-hidden="true">💬</span>Frequently asked questions</h2>
     <details>
       <summary>How do I resume a video if I forgot which site it was on?</summary>
       <p>Open VideoTracker and search the title or episode in your unfinished videos. Click the saved entry to open the original page. Supported players jump to your saved position.</p>
@@ -218,7 +227,7 @@
   </section>
 
   <section class="container tutorials">
-    <h2>Popular guides</h2>
+    <h2 class="section-title"><span aria-hidden="true">📚</span>Popular guides</h2>
     <a href="docs/auto-record/">Enable automatic video tracking</a>
     <a href="guides/track-video-progress/">Track episodes across streaming sites</a>
     <a href="docs/sync/">Sync watch records across two computers</a>

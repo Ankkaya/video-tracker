@@ -1,13 +1,7 @@
-const menu = document.querySelector('nav details');
+const menu = document.querySelector('.layout nav');
 if (menu) {
-  const mobile = matchMedia('(max-width:760px)');
-  function layout() {
-    menu.open = !mobile.matches;
-    const active = menu.querySelector('[aria-current]');
-    if (menu.open && active) menu.parentElement.scrollTop = active.offsetTop - 150;
-  }
-  layout();
-  mobile.addEventListener('change', layout);
+  const active = menu.querySelector('[aria-current]');
+  if (active) menu.scrollTop = active.offsetTop - 150;
 }
 
 const form = document.querySelector('form[role=search]');
@@ -26,7 +20,9 @@ if (form) {
     for (const [title, url] of matches) {
       const a = document.createElement('a');
       a.href = url;
-      a.textContent = title;
+      const label = document.createElement('span');
+      label.textContent = title;
+      a.append(label);
       results.append(a);
     }
     if (!matches.length) results.textContent = document.documentElement.lang === 'zh-CN'

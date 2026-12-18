@@ -1,0 +1,38 @@
+.footer {
+  padding-block: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--dim, #505b75);
+  font-size: 14px;
+}
+
+.footer-inner, .footer-inner p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-inner {
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.footer-inner .footer-links {
+  gap: 8px 18px;
+}
+
+.footer .container {
+  width: min(100%, 1272px);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 52px);
+}
+
+.footer img {
+  flex: none;
+}
+
+.footer a:hover {
+  color: #28349e;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

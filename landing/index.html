@@ -28,6 +28,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="theme.css">
+  <script src="theme.js"></script>
   <link rel="icon" type="image/png" href="assets/icon-32.png">
   <script type="application/ld+json">
   {
@@ -47,6 +51,7 @@
     }
   }
   </script>
+  <script defer src="install.js"></script>
 </head>
 <body>
   <!-- Navigation -->
@@ -60,6 +65,12 @@
         <a href="#faq">常见问题</a>
         <a href="https://github.com/Ankkaya/video-tracker" target="_blank" rel="noopener">GitHub</a>
       </div>
+      <button class="theme-toggle" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+        </svg>
+      </button>
       <div class="lang-switch" role="group" aria-label="切换语言">
           <a href="./index.html" class="lang-option active" aria-current="page">中</a>
         <a href="./en/index.html" class="lang-option" hreflang="en">EN</a>
@@ -78,15 +89,14 @@
         </h1>
         <p class="hero-desc">VideoTracker 是一款免费开源的 Chrome 和 Edge 视频进度记录插件。开启自动记录后，B 站、YouTube 等网站的观看进度会保存在同一个列表里。点击记录，就能在支持的播放器中接着看。</p>
         <div class="hero-actions">
-          <a href="https://github.com/Ankkaya/video-tracker/releases" class="btn btn-primary" target="_blank" rel="noopener"
-             data-umami-event="releases-click" data-umami-event-placement="hero" data-umami-event-language="zh-CN">
-            下载安装
+          <a id="online-install" href="docs/install/" class="btn btn-primary" target="_blank" rel="noopener"
+             data-umami-event="help-install-click" data-umami-event-placement="hero" data-umami-event-language="zh-CN">
+            在线安装
           </a>
           <a href="https://github.com/Ankkaya/video-tracker" class="btn btn-secondary" target="_blank" rel="noopener">
             查看源码
           </a>
         </div>
-        <p class="hero-note">默认保存在本机 · 无需注册</p>
       </div>
       <div class="hero-visual">
         <figure class="product-preview"><img src="assets/popup-zh-CN.png" width="380" height="602" fetchpriority="high" alt="VideoTracker 当前弹窗：未看完的视频、标题搜索与继续观看"></figure>
@@ -97,7 +107,7 @@
   <!-- Features -->
   <section id="features" class="features">
     <div class="container">
-      <h2 class="section-title">核心功能</h2>
+      <h2 class="section-title"><span aria-hidden="true">🧩</span>核心功能</h2>
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon" aria-hidden="true">🎯</div>
@@ -136,7 +146,7 @@
   <!-- Platforms -->
   <section id="platforms" class="platforms">
     <div class="container">
-      <h2 class="section-title">支持平台</h2>
+      <h2 class="section-title"><span aria-hidden="true">🌐</span>支持平台</h2>
       <div class="platforms-grid">
         <div class="platform-card">
           <div class="platform-logo" aria-hidden="true">📺</div>
@@ -171,8 +181,7 @@
   <section id="privacy" class="privacy">
     <div class="container">
       <div class="privacy-card">
-        <div class="privacy-icon" aria-hidden="true">🔒</div>
-        <h2>隐私优先</h2>
+        <h2 class="section-title"><span aria-hidden="true">🔒</span>隐私优先</h2>
         <div class="privacy-points">
           <div class="privacy-point">
             <span class="check" aria-hidden="true">✓</span>
@@ -204,7 +213,7 @@
   </section>
 
   <section class="container faq" id="faq">
-    <h2 class="section-title">常见问题</h2>
+    <h2 class="section-title"><span aria-hidden="true">💬</span>常见问题</h2>
     <details>
       <summary>忘了在哪个网站看的视频，怎么接着看？</summary>
       <p>打开 VideoTracker，在未看完的记录里搜索片名或集数。点击对应记录就能回到原视频页面，支持续播的播放器会跳到上次观看的位置。</p>
@@ -220,7 +229,7 @@
   </section>
 
   <section class="container tutorials">
-    <h2>热门使用教程</h2>
+    <h2 class="section-title"><span aria-hidden="true">📚</span>热门使用教程</h2>
     <a href="docs/auto-record/">如何自动记录视频进度？</a>
     <a href="guides/track-video-progress/">多个网站追剧，忘记看到哪一集怎么办？</a>
     <a href="docs/sync/">如何在两台电脑之间同步观看记录？</a>

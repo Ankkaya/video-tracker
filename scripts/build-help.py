@@ -70,12 +70,16 @@ def render(body):
 def href(key):
     return home + ("guides/" if articles[key][0] == "guides" else "docs/") + key + "/"
 
-def navlink(key, label="", current=None):
+def navlink(key, current=None):
     active = ' aria-current="page"' if key == current else ""
-    return f'<a href="{href(key)}"{active}>{label}{titles[key]}</a>'
+    event = ' data-umami-event="help-install-click"' if key == "install" else ""
+    return f'<a href="{href(key)}"{active}{event}><span>{titles[key]}</span></a>'
 
 def page(path, title, description, content, is_article=False):
     suffix = path[len(home):]
+    navigation = nav_template.replace('href="./index.html"', f'href="{path}"')
+    navigation = navigation.replace('href="../index.html"', f'href="/{suffix}"')
+    navigation = navigation.replace('href="./en/index.html"', f'href="/en/{suffix}"')
     canonical = base + path
     title = esc(title + " · VideoTracker")
     meta = ""
@@ -98,17 +102,15 @@ def page(path, title, description, content, is_article=False):
 <link rel="alternate" hreflang="en" href="{base}/en/{suffix}">
 <link rel="alternate" hreflang="x-default" href="{base}/{suffix}">
 <link rel="icon" href="/assets/icon-32.png"><link rel="stylesheet" href="/help.css">
+{fonts}
+<link rel="stylesheet" href="/navigation.css">
+<link rel="stylesheet" href="/footer.css">
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
 {meta}<script defer src="/help.js"></script></head>
-<body><header><div class="wrap bar">
-<a class="brand" href="{home}"><img width="28" height="28" src="/assets/icon-128.png" alt="">VideoTracker</a>
-<a class="hub" href="{hub}">{help_title}</a>
-<a hreflang="{tr('en','zh-CN')}" href="{tr('/en/','/')}{suffix}">{tr("EN","中文")}</a>
-<a class="install" href="{href('install')}" data-umami-event="help-install-click">{tr("安装插件","Install")}</a>
-</div></header>
+<body>{navigation}
 <main class="wrap">{content}</main>
-<footer><div class="wrap bar"><a href="{home}">VideoTracker</a>
-<a href="/privacy-policy.html">{tr("隐私政策","Privacy")}</a>
-<a href="https://github.com/Ankkaya/video-tracker/issues">{tr("问题反馈","Feedback")}</a></div></footer>
+{footer}
 </body></html>''')
 
 def build():
@@ -139,6 +141,14 @@ for lang, locale in enumerate(("zh-CN","en-US")):
     def tr(zh,en):
         return (zh,en)[lang]
     home = tr("/","/en/")
+    homepage = (root / home.strip("/") / "index.html").read_text(encoding="utf-8")
+    nav_template = re.search(r'<nav class="nav".*?</nav>', homepage, re.S)[0]
+    nav_template = nav_template.replace('href="#"', f'href="{home}"').replace('href="#', f'href="{home}#')
+    nav_template = nav_template.replace('href="docs/"', f'href="{home}docs/"')
+    nav_template = nav_template.replace('src="../assets/', 'src="/assets/').replace('src="assets/', 'src="/assets/')
+    fonts = next(line for line in homepage.splitlines() if 'fonts.googleapis.com/css2' in line)
+    footer = re.search(r'<footer class="footer">.*?</footer>', homepage, re.S)[0]
+    footer = re.sub(r'((?:href|src)=")(?:\.\./)?(?=assets/|privacy-policy\.html)', r'\1/', footer)
     hub = home+"docs/"
     help_title = tr("帮助中心","Help center")
     if not lang:
@@ -150,21 +160,18 @@ for lang, locale in enumerate(("zh-CN","en-US")):
                         root / "assets" / f"{key[3:]}-{locale}.png")
     titles = {k:esc(data[2][lang].splitlines()[0]) for k,data in articles.items()}
     build()
-    for i, slug in enumerate(order):
+    for slug in order:
         group, related, versions = articles[slug]
         body = versions[lang].split("\n",1)[1].strip()
         article, toc = render(body)
         sidebar = "".join(f'<h3>{values[lang]}</h3>' + "".join(
             navlink(k,current=slug) for k in order if articles[k][0]==g) for g,values in groups.items())
-        prev = navlink(order[i-1],"← ") if i else ""
-        nxt = navlink(order[i+1],"→ ") if i+1<len(order) else ""
         page(href(slug),titles[slug],body.splitlines()[0],f'''
-<div class="crumb"><a href="{hub}">{help_title}</a> / <a href="{hub}#{group}">{groups[group][lang]}</a></div>
 <div class="layout">
-<nav><details open><summary>{tr("全部教程","All guides")}</summary>{sidebar}</details></nav>
+<nav aria-label="{help_title}">{sidebar}</nav>
 <article><h1>{titles[slug]}</h1>{article}
 <section class="related"><h2>{tr("相关教程","Related guides")}</h2>{"".join(navlink(k) for k in related)}</section>
-<div class="pager">{prev}{nxt}</div></article>
+</article>
 <aside><h3>{tr("本页目录","On this page")}</h3>{toc}</aside></div>''',True)
 
 sitemap = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
