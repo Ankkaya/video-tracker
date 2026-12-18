@@ -5,6 +5,7 @@ on:
     branches: [master]
     paths:
       - 'landing/**'
+      - 'scripts/configure-landing-analytics.py'
       - 'public/auth-redirect.html'
       - '.github/workflows/deploy-landing.yml'
 
@@ -16,6 +17,16 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Enable Umami on the two public landing pages
+        env:
+          UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
+        run: |
+          if [ -z "$UMAMI_WEBSITE_ID" ]; then
+            echo "::notice::UMAMI_WEBSITE_ID is unset. Deploying without analytics."
+            exit 0
+          fi
+          python3 scripts/configure-landing-analytics.py
 
       - name: Configure SSH key and known hosts
         env:
