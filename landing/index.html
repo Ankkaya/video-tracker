@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VideoTracker - 视频观看进度记录器</title>
-  <meta name="description" content="保存跨网站视频进度，继续未看完的视频，管理观看中与已看完记录。默认本地存储，无需账号；可选端到端加密同步。">
+  <title>VideoTracker 视频进度记录插件｜Chrome 和 Edge 跨网站续播</title>
+  <meta name="description" content="VideoTracker 是免费的 Chrome 和 Edge 视频进度记录插件。开启自动记录后，可保存哔哩哔哩、YouTube 等网站的观看进度，点击记录即可在支持的播放器中从上次的位置继续观看。默认本地保存，无需注册。">
   <link rel="alternate" hreflang="zh-CN" href="https://video-tracker.ankkaya.top/">
   <link rel="alternate" hreflang="en" href="https://video-tracker.ankkaya.top/en/">
+  <link rel="alternate" hreflang="x-default" href="https://video-tracker.ankkaya.top/">
   <link rel="canonical" href="https://video-tracker.ankkaya.top/">
-  <meta property="og:title" content="VideoTracker - 视频观看进度记录器">
-  <meta property="og:description" content="保存跨网站视频进度，继续未看完的视频，管理观看中与已看完记录。默认本地存储，无需账号；可选端到端加密同步。">
+  <meta property="og:title" content="VideoTracker 视频进度记录插件｜Chrome 和 Edge 跨网站续播">
+  <meta property="og:description" content="VideoTracker 是免费的 Chrome 和 Edge 视频进度记录插件。开启自动记录后，可保存哔哩哔哩、YouTube 等网站的观看进度，点击记录即可在支持的播放器中从上次的位置继续观看。默认本地保存，无需注册。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://video-tracker.ankkaya.top/">
   <meta property="og:image" content="https://video-tracker.ankkaya.top/og-image.png">
@@ -17,8 +18,8 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VideoTracker - 视频观看进度记录器">
-  <meta name="twitter:description" content="保存跨网站视频进度，继续未看完的视频，管理观看中与已看完记录。默认本地存储，无需账号；可选端到端加密同步。">
+  <meta name="twitter:title" content="VideoTracker 视频进度记录插件｜Chrome 和 Edge 跨网站续播">
+  <meta name="twitter:description" content="VideoTracker 是免费的 Chrome 和 Edge 视频进度记录插件。开启自动记录后，可保存哔哩哔哩、YouTube 等网站的观看进度，点击记录即可在支持的播放器中从上次的位置继续观看。默认本地保存，无需注册。">
   <meta name="twitter:image" content="https://video-tracker.ankkaya.top/og-image.png">
   <meta name="twitter:site" content="@ankkayaaa">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +27,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="assets/icon-32.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VideoTracker",
+    "url": "https://video-tracker.ankkaya.top/",
+    "inLanguage": "zh-CN",
+    "description": "VideoTracker 是免费的 Chrome 和 Edge 视频进度记录插件。开启自动记录后，可保存哔哩哔哩、YouTube 等网站的观看进度，点击记录即可在支持的播放器中从上次的位置继续观看。默认本地保存，无需注册。",
+    "applicationCategory": "BrowserApplication",
+    "softwareRequirements": "Google Chrome or Microsoft Edge",
+    "image": "https://video-tracker.ankkaya.top/assets/popup-zh-CN.png",
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 </head>
 <body>
   <!-- Navigation -->
@@ -54,7 +73,7 @@
           再也不用记<br>
           <span class="gradient-text">看到哪一集了</span>
         </h1>
-        <p class="hero-desc">自动或手动保存跨网站观看进度，随时接着看。</p>
+        <p class="hero-desc">用 VideoTracker 在 Chrome 或 Edge 里统一记录各网站的视频进度，点开记录就能接着看。</p>
         <div class="hero-actions">
           <a href="https://github.com/Ankkaya/video-tracker/releases" class="btn btn-primary" target="_blank" rel="noopener"
              data-umami-event="releases-click" data-umami-event-placement="hero" data-umami-event-language="zh-CN">
@@ -179,6 +198,22 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="container faq" id="faq">
+    <h2 class="section-title">常见问题</h2>
+    <details>
+      <summary>忘了在哪个网站看的视频，怎么接着看？</summary>
+      <p>打开 VideoTracker，在未看完的记录里搜索片名或集数。点击对应记录就能回到原视频页面，支持续播的播放器会跳到上次观看的位置。</p>
+    </details>
+    <details>
+      <summary>为什么看了一小段视频却没有记录？</summary>
+      <p>自动记录默认关闭。开启后，默认需要实际播放满 30 秒，暂停时间不计入。想提前保存，可以按 Ctrl+Shift+V，Mac 用户按 Command+Shift+V。</p>
+    </details>
+    <details>
+      <summary>哪些视频网站可以记录播放进度？</summary>
+      <p>VideoTracker 支持哔哩哔哩、YouTube、爱奇艺和腾讯视频，也会尝试识别其他网站的视频。如果播放器无法自动恢复进度，可以按记录里的时间手动跳转。</p>
+    </details>
   </section>
 
   <!-- CTA -->

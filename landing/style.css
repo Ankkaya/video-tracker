@@ -244,6 +244,30 @@ img {
   margin-bottom: clamp(18px, 3vw, 32px);
 }
 
+.container.faq {
+  max-width: 850px;
+  padding-block: var(--section-space);
+}
+
+.faq details {
+  border-bottom: 1px solid var(--line);
+  padding-block: 16px;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq summary::marker {
+  color: var(--accent);
+}
+
+.faq p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
 .features-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

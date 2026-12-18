@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VideoTracker - Video Watch Progress Tracker</title>
-  <meta name="description" content="Resume unfinished videos across sites. Organize Watching and Completed records. Local by default, with optional end-to-end encrypted sync.">
+  <title>VideoTracker – Video Progress Tracker for Chrome and Edge</title>
+  <meta name="description" content="Save your place on YouTube, Bilibili and more with VideoTracker, a free Chrome and Edge extension. Resume videos on supported players without an account.">
   <link rel="alternate" hreflang="zh-CN" href="https://video-tracker.ankkaya.top/">
   <link rel="alternate" hreflang="en" href="https://video-tracker.ankkaya.top/en/">
+  <link rel="alternate" hreflang="x-default" href="https://video-tracker.ankkaya.top/">
   <link rel="canonical" href="https://video-tracker.ankkaya.top/en/">
-  <meta property="og:title" content="VideoTracker - Video Watch Progress Tracker">
-  <meta property="og:description" content="Resume unfinished videos across sites. Organize Watching and Completed records. Local by default, with optional end-to-end encrypted sync.">
+  <meta property="og:title" content="VideoTracker – Video Progress Tracker for Chrome and Edge">
+  <meta property="og:description" content="Save your place on YouTube, Bilibili and more with VideoTracker, a free Chrome and Edge extension. Resume videos on supported players without an account.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://video-tracker.ankkaya.top/en/">
   <meta property="og:image" content="https://video-tracker.ankkaya.top/og-image.png">
@@ -17,8 +18,8 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="VideoTracker - Video Watch Progress Tracker">
-  <meta name="twitter:description" content="Resume unfinished videos across sites. Organize Watching and Completed records. Local by default, with optional end-to-end encrypted sync.">
+  <meta name="twitter:title" content="VideoTracker – Video Progress Tracker for Chrome and Edge">
+  <meta name="twitter:description" content="Save your place on YouTube, Bilibili and more with VideoTracker, a free Chrome and Edge extension. Resume videos on supported players without an account.">
   <meta name="twitter:image" content="https://video-tracker.ankkaya.top/og-image.png">
   <meta name="twitter:site" content="@ankkayaaa">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +27,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="icon" type="image/png" href="../assets/icon-32.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VideoTracker",
+    "url": "https://video-tracker.ankkaya.top/en/",
+    "inLanguage": "en",
+    "description": "Save your place on YouTube, Bilibili and more with VideoTracker, a free Chrome and Edge extension. Resume videos on supported players without an account.",
+    "applicationCategory": "BrowserApplication",
+    "softwareRequirements": "Google Chrome or Microsoft Edge",
+    "image": "https://video-tracker.ankkaya.top/assets/popup-en-US.png",
+    "offers": {
+      "@type": "Offer",
+      "price": 0,
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 </head>
 <body>
   <!-- Navigation -->
@@ -54,7 +73,7 @@
           Never Forget<br>
           <span class="gradient-text">Where You Left Off</span>
         </h1>
-        <p class="hero-desc">Save your progress across video sites and pick up where you left off.</p>
+        <p class="hero-desc">Use VideoTracker for Chrome and Edge to save your place across video sites and resume from one list.</p>
         <div class="hero-actions">
           <a href="https://github.com/Ankkaya/video-tracker/releases" class="btn btn-primary" target="_blank" rel="noopener"
              data-umami-event="releases-click" data-umami-event-placement="hero" data-umami-event-language="en">
@@ -179,6 +198,22 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="container faq" id="faq">
+    <h2 class="section-title">Frequently asked questions</h2>
+    <details>
+      <summary>How do I resume a video if I forgot which site it was on?</summary>
+      <p>Open VideoTracker and search the title or episode in your unfinished videos. Click the saved entry to open the original page. Supported players jump to your saved position.</p>
+    </details>
+    <details>
+      <summary>Why did a video I watched briefly go unrecorded?</summary>
+      <p>Automatic recording is off by default. Once enabled, it counts actual playback time, with a default threshold of 30 seconds. To save sooner, press Ctrl+Shift+V or Command+Shift+V on Mac.</p>
+    </details>
+    <details>
+      <summary>Which sites support video progress tracking?</summary>
+      <p>VideoTracker recognizes YouTube, Bilibili, iQIYI and Tencent Video. It also tries to detect videos on other sites. If a player cannot restore your position, use the time shown in the saved entry to seek manually.</p>
+    </details>
   </section>
 
   <!-- CTA -->
