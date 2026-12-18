@@ -8,3 +8,12 @@ private.pem
 output/website-preview/
 output/edge-store/evidence/
 *Zone.Identifier
+/landing/docs/
+/landing/guides/
+/landing/en/docs/
+/landing/en/guides/
+/landing/assets/records-*.png
+/landing/assets/settings-*.png
+/landing/assets/sites-*.png
+/landing/assets/tour-*.png
+/landing/assets/feedback-*.png

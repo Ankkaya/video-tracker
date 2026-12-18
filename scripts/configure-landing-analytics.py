@@ -9,11 +9,15 @@ tracker = (
     '<script defer src="https://cloud.umami.is/script.js" '
     f'data-website-id="{website_id}" data-domains="video-tracker.ankkaya.top" '
     'data-exclude-hash="true" data-do-not-track="true"></script>'
+    '\n  <script defer src="/referrals.js"></script>'
 )
 notices = {
-    "index.html": "本站使用 Umami 统计网页访问和下载入口点击。",
-    "en/index.html": "This site uses Umami to count page views and clicks on release links.",
+    "index.html": "本站使用 Umami 统计访问量、访问来源和安装入口点击。",
+    "en/index.html": "This site uses Umami to measure page views, referrals and installation link clicks.",
 }
+for folder in ("docs", "guides", "en/docs", "en/guides"):
+    for file in (Path("landing") / folder).rglob("index.html"):
+        notices[file.relative_to("landing").as_posix()] = notices["en/index.html" if folder.startswith("en/") else "index.html"]
 for page, notice in notices.items():
     path = Path("landing") / page
     html = path.read_text(encoding="utf-8")

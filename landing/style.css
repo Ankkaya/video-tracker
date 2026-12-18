@@ -244,6 +244,25 @@ img {
   margin-bottom: clamp(18px, 3vw, 32px);
 }
 
+.container.tutorials {
+  max-width: 850px;
+}
+
+.tutorials a {
+  display: block;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.tutorials a:last-child {
+  border: none;
+  font-weight: 600;
+}
+
+@media (max-width: 780px) {
+  .nav-links { flex-wrap: wrap; }
+}
+
 .container.faq {
   max-width: 850px;
   padding-block: var(--section-space);

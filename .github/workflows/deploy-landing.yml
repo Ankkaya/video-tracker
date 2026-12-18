@@ -5,6 +5,11 @@ on:
     branches: [master]
     paths:
       - 'landing/**'
+      - 'help-content/**'
+      - 'scripts/build-help.py'
+      - 'scripts/check-help.py'
+      - 'output/edge-store/*/*-1280x800.png'
+      - 'output/onboarding/feature-tour/*.png'
       - 'scripts/configure-landing-analytics.py'
       - 'public/auth-redirect.html'
       - '.github/workflows/deploy-landing.yml'
@@ -18,7 +23,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Enable Umami on the two public landing pages
+      - name: Build help center and sitemap
+        run: |
+          python3 scripts/build-help.py
+          python3 scripts/check-help.py
+
+      - name: Enable Umami on public pages
         env:
           UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
         run: |
