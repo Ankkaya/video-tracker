@@ -5,15 +5,19 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from xml.etree import ElementTree
+from sitemap_dates import fingerprint, revisions
 
 root = Path("landing")
 urls = [e.text for e in ElementTree.parse(root / "sitemap.xml").findall(".//{*}loc")]
 count = len(list(Path("help-content").glob("[0-9]*.md")))
 assert len(urls) == len(set(urls)) == 2 * count + 4
+dates = revisions(root / "sitemap.xml")
+assert set(dates) == set(urls), "Missing sitemap revision"
 seen = {}
 samples = {}
 closest = (0, "", "")
 for url in urls:
+    assert dates[url][0] == fingerprint(root, url), url
     path = urlparse(url).path
     html = (root / path[1:] / "index.html").read_text(encoding="utf-8")
     assert f'rel="canonical" href="{url}"' in html, url

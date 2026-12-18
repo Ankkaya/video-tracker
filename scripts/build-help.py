@@ -1,5 +1,7 @@
 """Run from the repo root before serving landing/ or injecting production analytics."""
 import json
+import os
+from sitemap_dates import write_sitemap
 import re
 import shutil
 from html import escape as esc
@@ -175,7 +177,5 @@ for lang, locale in enumerate(("zh-CN","en-US")):
 </article>
 <aside><h3>{tr("本页目录","On this page")}</h3>{toc}</aside></div>''',True)
 
-sitemap = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-sitemap.extend(f"  <url><loc>{base}{url}</loc></url>" for url in urls)
-(root / "sitemap.xml").write_text("\n".join(sitemap + ["</urlset>", ""]),encoding="utf-8")
+write_sitemap(root, [base + url for url in urls], os.getenv("DEPLOYED_SITEMAP"))
 print(f"Built {len(urls)-2} help pages")
