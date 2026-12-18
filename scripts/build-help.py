@@ -81,11 +81,12 @@ def page(path, title, description, content, is_article=False):
     navigation = navigation.replace('href="../index.html"', f'href="/{suffix}"')
     navigation = navigation.replace('href="./en/index.html"', f'href="/en/{suffix}"')
     canonical = base + path
-    title = esc(title + " · VideoTracker")
+    headline = title
+    title = esc(title if "VideoTracker" in title else title + " · VideoTracker")
     meta = ""
     if is_article:
         schema = [
-            {"@context":"https://schema.org", "@type":"Article", "headline":title.split(" · ")[0],
+            {"@context":"https://schema.org", "@type":"Article", "headline":headline,
              "url":canonical, "inLanguage":locale, "description":description,
              "image":base + re.search(r'<img loading="lazy" src="([^"]+)"', content)[1],
              "author":{"@type":"Organization", "name":"VideoTracker", "url":base + home}},
@@ -124,9 +125,9 @@ def build():
         index.append([titles[key], href(key), re.sub(r'\s+', ' ', versions[lang])])
     prompt = tr("搜索教程，例如「自动记录」", "Search guides, e.g. automatic recording")
     featured = "".join(navlink(k) for k in ("not-recording","resume","sync-issues"))
-    page(hub,help_title,tr("了解 VideoTracker 的安装、自动记录、断点续播、同步和常见问题。","Learn how to install VideoTracker, save videos, resume playback and resolve sync issues."),f'''
+    page(hub,tr("帮助中心｜安装、视频续播与同步排查","Help center for installation, playback and sync"),tr("查找 Chrome 和 Edge 扩展安装步骤，了解如何自动保存视频进度、继续观看，以及如何排查记录丢失和同步失败。","Find Chrome and Edge installation steps, learn to save video progress and resume playback, and troubleshoot missing records or sync failures."),f'''
 <section class="hero">
-<h1>{tr("有什么可以帮你？","How can we help?")}</h1>
+<h1>VideoTracker {help_title}</h1>
 <form role="search"><input type="search" aria-label="{prompt}" placeholder="{prompt}" autocomplete="off">
 <button>{tr("搜索","Search")}</button></form>
 <div id="results" aria-live="polite" hidden></div>
@@ -166,7 +167,7 @@ for lang, locale in enumerate(("zh-CN","en-US")):
         article, toc = render(body)
         sidebar = "".join(f'<h3>{values[lang]}</h3>' + "".join(
             navlink(k,current=slug) for k in order if articles[k][0]==g) for g,values in groups.items())
-        page(href(slug),titles[slug],body.splitlines()[0],f'''
+        page(href(slug),versions[lang].splitlines()[0],body.splitlines()[0],f'''
 <div class="layout">
 <nav aria-label="{help_title}">{sidebar}</nav>
 <article><h1>{titles[slug]}</h1>{article}

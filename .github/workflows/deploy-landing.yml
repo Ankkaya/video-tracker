@@ -8,11 +8,16 @@ on:
       - 'help-content/**'
       - 'scripts/build-help.py'
       - 'scripts/check-help.py'
+      - 'scripts/indexnow.py'
       - 'output/edge-store/*/*-1280x800.png'
       - 'output/onboarding/feature-tour/*.png'
       - 'scripts/configure-landing-analytics.py'
       - 'public/auth-redirect.html'
       - '.github/workflows/deploy-landing.yml'
+
+concurrency:
+  group: deploy-landing
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -21,7 +26,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Build help center and sitemap
         run: |
@@ -89,3 +94,12 @@ jobs:
             -o UserKnownHostsFile=~/.ssh/known_hosts \
             root@43.139.44.156 \
             "chown -R www-data:www-data /var/www/video-tracker/ && find /var/www/video-tracker/ -type d -exec chmod 755 {} \; && find /var/www/video-tracker/ -type f -exec chmod 644 {} \;"
+
+      - name: Notify IndexNow of changed pages
+        run: |
+          remote=(ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile=~/.ssh/known_hosts
+            root@43.139.44.156)
+          "${remote[@]}" 'python3 - prepare' < scripts/indexnow.py > indexnow-batch.json
+          python3 scripts/indexnow.py submit < indexnow-batch.json
+          "${remote[@]}" 'umask 077 && cat > ~/.videotracker-indexnow.tmp && mv ~/.videotracker-indexnow.tmp ~/.videotracker-indexnow.json' < indexnow-state.json
